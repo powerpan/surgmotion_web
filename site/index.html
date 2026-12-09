@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore SurgMotion, a research project on understanding surgical videos, and browse the latest results from SurgMotion V2.">
+  <title>SurgMotion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html" aria-current="page">Surg<span>Motion</span></a>
+      <nav class="nav" aria-label="Project versions">
+        <a href="https://surgmotion.cares-copilot.com/">V1</a>
+        <a href="v2/index.html">V2</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell home-main">
+    <h1 class="sr-only">SurgMotion</h1>
+    <div class="version-grid">
+      <a class="version version-v1" href="https://surgmotion.cares-copilot.com/" aria-labelledby="v1-title v1-action">
+        <div class="version-copy">
+          <h2 id="v1-title">SurgMotion <span>V1</span></h2>
+          <p>A video-native foundation model for universal understanding of surgical videos.</p>
+          <ul class="keywords" aria-label="Research topics">
+            <li>Latent motion prediction</li>
+            <li>SurgMotion-15M</li>
+          </ul>
+          <span class="version-action" id="v1-action">View V1 project
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="version-art">
+          <img src="assets/v1-cover.webp" width="1424" height="747" alt="SurgMotion V1 overview showing surgical video inputs, latent motion prediction, and downstream tasks.">
+        </div>
+      </a>
+
+      <a class="version version-v2" href="v2/index.html" aria-labelledby="v2-title v2-action">
+        <div class="version-copy">
+          <h2 id="v2-title">SurgMotion <span>V2</span></h2>
+          <p>Long-context surgical video understanding across multiple tasks.</p>
+          <ul class="keywords" aria-label="Research topics">
+            <li>3,600-frame context</li>
+            <li>Video question answering</li>
+            <li>Streaming commentary</li>
+          </ul>
+          <span class="version-action" id="v2-action">Explore V2 results
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-6-6 6 6-6 6"/></svg>
+          </span>
+        </div>
+        <div class="version-art">
+          <img src="assets/v2-overview.webp" width="2200" height="1334" alt="SurgMotion V2 architecture diagram showing the streaming video encoder, a 3,600-frame context window, and five groups of surgical tasks.">
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>SurgMotion</span>
+    <span>Centre for Artificial Intelligence and Robotics · HKISI, CAS</span>
+  </footer>
+</body>
+</html>

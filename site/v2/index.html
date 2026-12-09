@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch SurgMotion V2 demonstrations and explore results in surgical video question answering, streaming commentary, and phase recognition.">
+  <title>SurgMotion V2 · Results</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../showcase.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Surg<span>Motion</span></a>
+      <nav class="nav" aria-label="V2 results">
+        <a href="#vqa">Video Q&amp;A</a>
+        <a href="#commentary">Commentary</a>
+        <a href="#phase">Phase recognition</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell results-main">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <h1 id="intro-title">SurgMotion <span>V2</span></h1>
+        <p class="intro-subtitle">Long-context surgical video understanding</p>
+        <p>SurgMotion V2 uses a sliding visual window to answer questions, generate commentary as video frames arrive, and identify surgical phases.</p>
+        <a class="primary-link" href="#vqa">Explore results
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v13m-6-6 6 6 6-6"/></svg>
+        </a>
+      </div>
+      <figure class="intro-media">
+        <div class="media-frame">
+          <video controls playsinline preload="none" poster="../assets/v2-caption-demo.webp" src="../assets/v2-caption-demo.mp4" aria-label="Streaming commentary across three surgical procedures">
+            <a href="../assets/v2-caption-demo.mp4">Open the streaming commentary video</a>
+          </video>
+        </div>
+        <figcaption>Streaming commentary across three procedures <span>0:39</span></figcaption>
+      </figure>
+    </section>
+
+    <dl class="stat-strip intro-stats">
+      <div><dt>Frame context window</dt><dd>3,600</dd></div>
+      <div><dt>Videos in experimental corpus</dt><dd>3,657</dd></div>
+      <div><dt>Hours in experimental corpus</dt><dd>1,215</dd></div>
+    </dl>
+
+    <section class="result-section" id="vqa" aria-labelledby="vqa-title">
+      <h2 id="vqa-title">Surgical video question answering</h2>
+      <p class="section-lead">The ORena FOCUS benchmark asks questions about individual frames, short segments, and full procedures. The cases below show model answers on HeiCo surgical footage.</p>
+      <div class="demo-grid" data-showcase>
+        <div class="demo-player">
+          <div class="media-frame">
+            <video id="vqa-video" controls playsinline preload="none" poster="../assets/v2-vqa-sponge.webp" src="../assets/v2-vqa-sponge.mp4" aria-label="Five sponge insertions">
+              <a href="../assets/v2-vqa-sponge.mp4">Open the sponge insertion video</a>
+            </video>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div class="case-picker" data-picker hidden role="group" aria-label="Select a video question answering case">
+            <button type="button" aria-pressed="true" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-sponge" data-detail="How many sponges are inserted into the abdomen in this video?" data-answer="5">Five sponge insertions</button>
+            <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-clips" data-detail="What is the maximum number of clips visible in the same frame?" data-answer="4">Four clips in one frame</button>
+            <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-objects" data-detail="How many distinct foreign object classes appear in this video?" data-answer="2">Two foreign object classes</button>
+            <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-order" data-detail="In what order do the foreign object classes first appear?" data-answer="Clip, External drain">First appearance order</button>
+          </div>
+          <div class="demo-caption" id="vqa-caption" aria-live="polite" aria-atomic="true">
+            <p data-detail>How many sponges are inserted into the abdomen in this video?</p>
+            <p class="answer"><span>V2 answer</span> <strong data-answer>5</strong></p>
+          </div>
+          <p class="source-caption">HeiCo · Laparoscopic sigmoid resection</p>
+        </div>
+      </div>
+      <div class="score-panel">
+        <div class="score-heading">
+          <h3>ORena FOCUS public test</h3>
+          <p>Accuracy on 15,633 questions from HeiCo and LapChole.</p>
+        </div>
+        <dl class="stat-strip score-stats">
+          <div><dt>Overall</dt><dd>52.00%</dd></div>
+          <div><dt>Frame</dt><dd>54.14%</dd></div>
+          <div><dt>Segment</dt><dd>55.39%</dd></div>
+          <div><dt>Procedure</dt><dd>40.93%</dd></div>
+        </dl>
+        <p class="result-note">Question routing was applied only to procedure inference. Overall accuracy was 51.59% without routing. Qwen3.5-4B scored 17.88% with thinking disabled.</p>
+      </div>
+    </section>
+
+    <section class="result-section" id="commentary" aria-labelledby="commentary-title">
+      <h2 id="commentary-title">Streaming commentary</h2>
+      <p class="section-lead">SurgMotion V2 emits commentary as frames arrive. In the replays, the highlighted column shows the active frame and the text each model adds at that step.</p>
+      <div class="commentary-grid">
+        <div class="pairwise">
+          <h3>Overall pairwise preference</h3>
+          <p class="result-note">Share of automated judgments favoring V2 against each baseline on 10,845 test segments.</p>
+          <ul class="bar-list" aria-label="Overall pairwise preference by baseline">
+            <li><span>CASA-3B</span><strong>85.28%</strong><span class="bar-track" aria-hidden="true"><span style="--score: 85.28%"></span></span></li>
+            <li><span>LiveStar-8B</span><strong>79.70%</strong><span class="bar-track" aria-hidden="true"><span style="--score: 79.70%"></span></span></li>
+            <li><span>StreamingVLM</span><strong>74.75%</strong><span class="bar-track" aria-hidden="true"><span style="--score: 74.75%"></span></span></li>
+            <li><span>LiveCC-7B-Instruct</span><strong>71.30%</strong><span class="bar-track" aria-hidden="true"><span style="--score: 71.30%"></span></span></li>
+          </ul>
+          <p class="result-note">The judge used machine-generated reference captions and compared each pair in both orders.</p>
+        </div>
+        <div class="commentary-demo" data-showcase>
+          <div class="media-frame">
+            <video id="commentary-video" controls playsinline preload="none" poster="../assets/v2-caption-stapler.webp" src="../assets/v2-caption-stapler.mp4" aria-label="Stapler firing replay">
+              <a href="../assets/v2-caption-stapler.mp4">Open the stapler firing replay</a>
+            </video>
+          </div>
+          <div class="case-picker case-picker-inline" data-picker hidden role="group" aria-label="Select a commentary replay">
+            <button type="button" aria-pressed="true" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-stapler" data-detail="V2 completes “The stapler is fired.” at 1.0 s of source video.">Stapler firing</button>
+            <button type="button" aria-pressed="false" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-closure" data-detail="V2 completes “The surgeon is closing the peritoneal opening.” at 1.5 s of source video.">Peritoneal closure</button>
+          </div>
+          <p class="result-note commentary-caption" id="commentary-caption" aria-live="polite" data-detail>V2 completes “The stapler is fired.” at 1.0 s of source video.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-section phase-grid" id="phase" aria-labelledby="phase-title">
+      <div>
+        <h2 id="phase-title">Surgical phase recognition</h2>
+        <p class="section-lead">Phase classification on two gastric bypass datasets, compared with SurgMotion-V1-G.</p>
+      </div>
+      <table class="phase-table">
+        <caption class="sr-only">Surgical phase recognition, accuracy and F1 by dataset</caption>
+        <thead><tr><th scope="col">Dataset and metric</th><th scope="col">V1-G</th><th scope="col">V2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">BernBypass70 <span>Accuracy</span></th><td>68.40%</td><td>83.23%</td></tr>
+          <tr><th scope="row">BernBypass70 <span>F1</span></th><td>66.10%</td><td>69.91%</td></tr>
+          <tr><th scope="row">StrasBypass70 <span>Accuracy</span></th><td>70.20%</td><td>89.57%</td></tr>
+          <tr><th scope="row">StrasBypass70 <span>F1</span></th><td>67.60%</td><td>83.39%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <details class="architecture">
+      <summary>Model architecture and context window</summary>
+      <p>The model encodes incoming video in chunks and uses cross-attention to combine visual context with text. A 3,600-frame window covers about one hour at one frame per second. The architecture groups outputs into phase and progress, question answering, commentary, skill assessment, and triplet recognition.</p>
+      <figure>
+        <a href="../assets/v2-overview.webp"><img src="../assets/v2-overview.webp" loading="lazy" width="2200" height="1334" alt="Streaming architecture showing video chunks, the visual encoder and language model, and five output task groups."></a>
+        <figcaption>Operating-room photo: Wikimedia Commons, “Endoscopic Sinus Surgery” (CC BY-SA 3.0). Timeline frames: PitVis.</figcaption>
+      </figure>
+    </details>
+  </main>
+
+  <footer class="site-footer shell">
+    <a href="../index.html">SurgMotion</a>
+    <span>Centre for Artificial Intelligence and Robotics · HKISI, CAS</span>
+  </footer>
+</body>
+</html>
