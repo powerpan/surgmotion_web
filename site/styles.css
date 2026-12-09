@@ -185,14 +185,6 @@ img, video { display: block; max-width: 100%; }
   line-height: .99;
   letter-spacing: -.045em;
 }
-.intro-copy .intro-subtitle {
-  margin-top: 15px;
-  color: var(--ink);
-  font-size: clamp(1.32rem, 2.23vw, 2.18rem);
-  font-weight: 680;
-  line-height: 1.14;
-  letter-spacing: -.025em;
-}
 .intro-copy p {
   max-width: 45ch;
   margin-top: 19px;
@@ -294,10 +286,19 @@ img, video { display: block; max-width: 100%; }
 .commentary-grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr); }
 .pairwise h3 + p { margin-top: 8px; }
 .bar-list { display: grid; gap: 12px; margin: 20px 0 14px; padding: 0; list-style: none; }
-.bar-list li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 5px 12px; font-size: .88rem; }
-.bar-list li strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.bar-list li {
+  --bar-color: #747b84;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 5px 12px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.bar-list .bar-highlight { --bar-color: var(--accent); color: var(--accent); font-weight: 700; }
+.bar-list strong { font-variant-numeric: tabular-nums; }
 .bar-track { display: block; grid-column: 1 / -1; height: 5px; background: #eceef1; }
-.bar-track > span { display: block; width: var(--score); height: 100%; background: var(--accent); }
+.bar-track > span { display: block; width: var(--score); height: 100%; background: var(--bar-color); }
 .commentary-demo .media-frame video { aspect-ratio: 1856 / 880; }
 .case-picker-inline { display: flex; flex-wrap: wrap; margin-top: 10px; }
 .case-picker-inline button { border-left-width: 1px; padding-inline: 12px; }
@@ -305,13 +306,34 @@ img, video { display: block; max-width: 100%; }
 .commentary-caption { margin-top: 10px; }
 
 .phase-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px 40px; align-items: start; }
-.phase-table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
-.phase-table :is(th, td) { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--rule); }
-.phase-table thead th { background: var(--surface); }
-.phase-table tr > :not(:first-child) { text-align: right; white-space: nowrap; }
-.phase-table tbody th { font-weight: 650; }
-.phase-table tbody th span { color: var(--muted); font-size: .8rem; font-weight: 500; margin-left: 5px; }
+.result-table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.result-table :is(th, td) { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--rule); }
+.result-table thead th { background: var(--surface); }
+.result-table tr > :not(:first-child) { text-align: right; white-space: nowrap; }
+.result-table tbody th { font-weight: 650; }
+.result-table tbody th span { color: var(--muted); font-size: .8rem; font-weight: 500; }
+.phase-table tbody th span { margin-left: 5px; }
 .phase-table tbody tr > :last-child { background: var(--accent-wash); color: var(--accent); font-weight: 750; }
+
+.skill-workflow, .skill-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 32px); }
+.skill-workflow { margin-top: 25px; align-items: center; }
+.skill-workflow h3, .skill-block h3 { font-size: 1.28rem; line-height: 1.2; }
+.skill-steps { display: grid; gap: 6px; margin: 9px 0 0; padding-inline-start: 1.3rem; line-height: 1.5; }
+.skill-steps li::marker { color: var(--accent); font-weight: 700; }
+.skill-figure img { width: 100%; height: auto; border: 1px solid var(--rule); }
+.skill-figure figcaption { margin-top: 7px; color: var(--muted); font-size: .82rem; }
+.skill-example { margin-top: 22px; padding: 14px 16px; background: var(--surface); border-left: 3px solid var(--accent); }
+.skill-example figcaption { font-weight: 700; }
+.skill-example dl { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px 24px; margin-top: 7px; }
+.skill-example dt { color: var(--muted); font-size: .82rem; }
+.skill-example dd { margin-top: 4px; font-size: .95rem; line-height: 1.4; }
+.skill-block { margin-top: 30px; }
+.skill-block h3 + .result-note { margin-top: 6px; }
+.skill-tables, .skill-block > .skill-table { margin-top: 12px; }
+.skill-table caption { padding-bottom: 7px; text-align: left; font-size: 1rem; font-weight: 700; }
+.skill-table tbody th span { display: block; margin-top: 3px; }
+.skill-model { background: #fbf6f3; }
+.skill-model th { color: var(--accent); }
 
 .architecture { padding-block: 20px; border-bottom: 1px solid var(--rule); }
 .architecture summary { width: fit-content; padding-block: 10px; font-weight: 660; cursor: pointer; }
@@ -326,6 +348,10 @@ img, video { display: block; max-width: 100%; }
   .intro-copy h1 { font-size: clamp(2.6rem, 6.3vw, 4.4rem); }
   .score-panel { grid-template-columns: 1fr; }
   .phase-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .skill-tables { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -359,8 +385,9 @@ img, video { display: block; max-width: 100%; }
   .result-section h2 { padding-left: 11px; }
   .bar-list { margin-top: 16px; }
   .commentary-demo { grid-row: 1; }
-  .phase-table :is(th, td) { padding-inline: 7px; font-size: .81rem; }
-  .phase-table tbody th span { display: block; margin-left: 0; font-size: .74rem; }
+  .result-table :is(th, td) { padding-inline: 7px; font-size: .81rem; }
+  .result-table tbody th span { display: block; margin-left: 0; font-size: .74rem; }
+  .skill-workflow, .skill-example dl { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 360px) {
