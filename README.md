@@ -48,6 +48,6 @@ Selecting **Four clips in one frame** updates the clip, question, and model answ
 ## Media and results
 
 - The V1 cover comes from the original SurgMotion project overview. [SurgMotion V1 project page](https://surgmotion.cares-copilot.com/)
-- The V2 architecture figure and video demos are selected extracts from the SurgMotion V2 project presentation. The figure credits the Wikimedia Commons operating-room photo under CC BY-SA 3.0 and the timeline frames to PitVis. The ORena video question-answering examples use HeiCo footage.
+- The V2 homepage uses the streaming model illustration. The architecture figure on the results page and the video demos come from the SurgMotion V2 project presentation. The architecture figure credits the Wikimedia Commons operating-room photo under CC BY-SA 3.0 and the timeline frames to PitVis. The ORena video question-answering examples use HeiCo footage.
 - The captioning percentages are automated pairwise preference scores from machine-generated reference captions. The highlighted 85.28% is the comparison with the original CASA-3B backbone. Phase recognition reports accuracy and F1 against SurgMotion-V1-G on BernBypass70 and StrasBypass70.
 - The skill assessment section summarizes the rubric-based workflow and selected AIX and LASANA validation results. It lists JIGSAWS results with the evaluation set for each configuration. The knot-tying images come from the skill assessment material in the V2 presentation.
