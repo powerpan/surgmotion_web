@@ -1,5 +1,14 @@
 const get = id => document.getElementById(id);
 const menu = document.querySelector('.menu');
+const authors = get('authors');
+document.querySelector('.author-link').addEventListener('click', () => {
+  authors.showModal();
+  authors.scrollTop = 0;
+});
+authors.addEventListener('click', event => {
+  if (event.target === authors) authors.close();
+});
+
 const setMenu = open => menu.setAttribute('aria-expanded', String(open));
 menu.hidden = false;
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
@@ -29,7 +38,7 @@ window.addEventListener('resize', updateSection);
 updateSection();
 
 get('watch').addEventListener('click', () => {
-  const demo = get('overview-video');
+  const demo = get('gallery-video');
   // Native controls remain available if playback requires a second gesture.
   demo.play().catch(() => demo.focus({ preventScroll: true }));
 });
@@ -226,7 +235,7 @@ for (const link of document.querySelectorAll('.zoom')) {
     if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     image.src = link.href;
-    image.alt = link.querySelector('img').alt;
+    image.alt = link.dataset.alt || link.querySelector('img').alt;
     viewer.showModal();
     zoom(false);
   });

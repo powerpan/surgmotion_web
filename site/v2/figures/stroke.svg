@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 20" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#a7c3ec"/><stop offset=".17" stop-color="#2f6bc3"/>
+      <stop offset=".5" stop-color="#86acee"/><stop offset=".81" stop-color="#a18cd8"/>
+      <stop offset="1" stop-color="#eae3fa"/>
+    </linearGradient>
+    <filter id="grain" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".08 .36" numOctaves="3" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="5" xChannelSelector="R" yChannelSelector="B"/>
+    </filter>
+  </defs>
+  <g fill="url(#ink)" filter="url(#grain)">
+    <path opacity=".77" d="M3 14Q6 8 19 8C95 1 299 0 396 11L378 12Q144 9 7 18Z"/>
+    <path opacity=".42" d="M7 10Q99 0 350 7L378 15Q186 11 8 17Z"/>
+    <path opacity=".47" d="M12 15C66 8 293 6 362 11Q54 12 12 16Z"/>
+  </g>
+</svg>

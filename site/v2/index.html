@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SurgMotion V2 processes surgical video in sequence. Explore its architecture, seven tasks, benchmark results and recorded examples.">
+  <link rel="icon" type="image/png" href="figures/brain.png">
   <title>SurgMotion V2 · Continuous surgical video understanding</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="project.css">
@@ -18,9 +19,10 @@
       <button class="menu" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
       <nav id="sections" aria-label="Project sections">
         <a href="#overview">Overview</a>
+        <a href="#benchmarks">Results</a>
+        <a href="#videos">Videos</a>
+        <a href="#examples">Cases</a>
         <a href="#method">Method</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#examples">Examples</a>
         <a href="#citation">Citation</a>
         <a class="previous" href="https://surgmotion.cares-copilot.com/v1.html">V1 ↗</a>
       </nav>
@@ -29,43 +31,50 @@
 
   <main class="shell">
     <section id="overview" aria-labelledby="title">
-      <h1 id="title">SurgMotion <span>V2</span></h1>
-      <p class="subtitle">Video-native multimodal sequence learning for continuous surgical video understanding</p>
-      <div class="byline">
-        <span>Jinlin Wu, Julien Quarez, Haotian Zheng, et al.</span>
-        <details>
-          <summary>All authors &amp; affiliations</summary>
-          <div class="contributors">
-            <p><span>Jinlin Wu<sup>1</sup></span>, <span>Julien Quarez<sup>2</sup></span>, <span>Haotian Zheng<sup>3</sup></span>, <span>Rui Tang<sup>4</sup></span>, <span>Wei Pan<sup>5</sup></span>, <span>Jing Dai<sup>6</sup></span>, <span>Miao Xu<sup>1</sup></span>, <span>Alejandro Granados<sup>2</sup></span>, <span>Fei Zhu<sup>1</sup></span>, <span>Yaxin Hu<sup>1</sup></span>, <span>Jinpeng Li<sup>7</sup></span>, <span>Huarui Wu<sup>8</sup></span>, <span>Tao Shi<sup>9</sup></span>, <span>Tao Lin<sup>9</sup></span>, <span>Xiaofan Ye<sup>10</sup></span>, <span>Lei Shi<sup>11</sup></span>, <span>Huai Liao<sup>12</sup></span>, <span>Ming Feng<sup>13</sup></span>, <span>Linbo Cai<sup>9</sup></span>, <span>Danny T. M. Chan<sup>14</sup></span>, <span>Wai S. Poon<sup>10</sup></span>, <span>Sebastien Ourselin<sup>2</sup></span>, <span>Gaofeng Meng<sup>1,15,16</sup></span>, <span>Dong Yi<sup>1</sup></span>, <span>Zhen Lei<sup>1,15,16</sup></span>, <span>Hongbin Liu<sup>1,15</sup></span></p>
-            <ol>
-              <li>Centre for Artificial Intelligence and Robotics, Hong Kong Institute of Science &amp; Innovation, Chinese Academy of Sciences, Hong Kong, China.</li>
-              <li>School of Biomedical Engineering &amp; Imaging Sciences, King’s College London, London, UK.</li>
-              <li>City University of Hong Kong, Hong Kong, China.</li>
-              <li>The University of Hong Kong, Hong Kong, China.</li>
-              <li>The Hong Kong University of Science and Technology, Hong Kong, China.</li>
-              <li>Dalian University of Technology, Dalian, China.</li>
-              <li>Center for Biometrics and Security Research, Institute of Automation, Chinese Academy of Sciences, Beijing, China.</li>
-              <li>Shanghai United Imaging Intelligence Co., Ltd., Shanghai, China.</li>
-              <li>Department of Neurosurgery, Guangdong 999 Brain Hospital, Guangzhou, China.</li>
-              <li>Neuromedical Centre, The University of Hong Kong–Shenzhen Hospital, Shenzhen, China.</li>
-              <li>Department of Gastroenterology, Shandong Provincial Hospital Affiliated to Shandong First Medical University, Jinan, Shandong, 250021, China.</li>
-              <li>Department of Respiratory Medicine, The First Affiliated Hospital of Sun Yat-sen University, Guangzhou, China.</li>
-              <li>Department of Neurosurgery, Peking Union Medical College Hospital, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, China.</li>
-              <li>Division of Neurosurgery, Department of Surgery, Prince of Wales Hospital, The Chinese University of Hong Kong, Hong Kong, China.</li>
-              <li>State Key Laboratory of Multimodal Artificial Intelligence Systems, Institute of Automation, Chinese Academy of Sciences, Beijing, China.</li>
-              <li>University of Chinese Academy of Sciences, Beijing, China.</li>
-            </ol>
-          </div>
-        </details>
-      </div>
-      <div class="actions">
-        <a class="button primary" href="#demo" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Watch demo</a>
-        <a class="button" href="https://huggingface.co/CAIR-HKISI/SurgMotion-V2-Preview/tree/main" target="_blank" rel="noopener">Checkpoints ↗</a>
-        <a class="button" href="#citation">Cite</a>
+      <div class="intro">
+        <h1 id="title">SurgMotion <span>V2</span></h1>
+        <p class="subtitle">Video-native multimodal sequence learning for continuous surgical video understanding</p>
+        <div class="byline">
+          <span>Jinlin Wu, Julien Quarez, Haotian Zheng, et al.</span>
+          <button class="author-link" aria-haspopup="dialog" aria-controls="authors">All authors &amp; affiliations</button>
+          <dialog id="authors" aria-labelledby="authors-title">
+            <form method="dialog">
+              <h3 id="authors-title">Authors &amp; affiliations</h3>
+              <button class="button">Close</button>
+            </form>
+            <div class="contributors">
+              <p><span>Jinlin Wu<sup>1</sup></span>, <span>Julien Quarez<sup>2</sup></span>, <span>Haotian Zheng<sup>3</sup></span>, <span>Rui Tang<sup>4</sup></span>, <span>Wei Pan<sup>5</sup></span>, <span>Jing Dai<sup>6</sup></span>, <span>Miao Xu<sup>1</sup></span>, <span>Alejandro Granados<sup>2</sup></span>, <span>Fei Zhu<sup>1</sup></span>, <span>Yaxin Hu<sup>1</sup></span>, <span>Jinpeng Li<sup>7</sup></span>, <span>Huarui Wu<sup>8</sup></span>, <span>Tao Shi<sup>9</sup></span>, <span>Tao Lin<sup>9</sup></span>, <span>Xiaofan Ye<sup>10</sup></span>, <span>Lei Shi<sup>11</sup></span>, <span>Huai Liao<sup>12</sup></span>, <span>Ming Feng<sup>13</sup></span>, <span>Linbo Cai<sup>9</sup></span>, <span>Danny T. M. Chan<sup>14</sup></span>, <span>Wai S. Poon<sup>10</sup></span>, <span>Sebastien Ourselin<sup>2</sup></span>, <span>Gaofeng Meng<sup>1,15,16</sup></span>, <span>Dong Yi<sup>1</sup></span>, <span>Zhen Lei<sup>1,15,16</sup></span>, <span>Hongbin Liu<sup>1,15</sup></span></p>
+              <ol>
+                <li>Centre for Artificial Intelligence and Robotics, Hong Kong Institute of Science &amp; Innovation, Chinese Academy of Sciences, Hong Kong, China.</li>
+                <li>School of Biomedical Engineering &amp; Imaging Sciences, King’s College London, London, UK.</li>
+                <li>City University of Hong Kong, Hong Kong, China.</li>
+                <li>The University of Hong Kong, Hong Kong, China.</li>
+                <li>The Hong Kong University of Science and Technology, Hong Kong, China.</li>
+                <li>Dalian University of Technology, Dalian, China.</li>
+                <li>Center for Biometrics and Security Research, Institute of Automation, Chinese Academy of Sciences, Beijing, China.</li>
+                <li>Shanghai United Imaging Intelligence Co., Ltd., Shanghai, China.</li>
+                <li>Department of Neurosurgery, Guangdong 999 Brain Hospital, Guangzhou, China.</li>
+                <li>Neuromedical Centre, The University of Hong Kong–Shenzhen Hospital, Shenzhen, China.</li>
+                <li>Department of Gastroenterology, Shandong Provincial Hospital Affiliated to Shandong First Medical University, Jinan, Shandong, 250021, China.</li>
+                <li>Department of Respiratory Medicine, The First Affiliated Hospital of Sun Yat-sen University, Guangzhou, China.</li>
+                <li>Department of Neurosurgery, Peking Union Medical College Hospital, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, China.</li>
+                <li>Division of Neurosurgery, Department of Surgery, Prince of Wales Hospital, The Chinese University of Hong Kong, Hong Kong, China.</li>
+                <li>State Key Laboratory of Multimodal Artificial Intelligence Systems, Institute of Automation, Chinese Academy of Sciences, Beijing, China.</li>
+                <li>University of Chinese Academy of Sciences, Beijing, China.</li>
+              </ol>
+            </div>
+          </dialog>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="#videos" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Watch demos</a>
+          <a class="button" href="https://huggingface.co/CAIR-HKISI/SurgMotion-V2-Preview" target="_blank" rel="noopener" aria-label="Hugging Face checkpoints (opens in a new tab)"><span class="hf" aria-hidden="true">🤗</span> Checkpoints ↗</a>
+          <a href="#citation">Cite</a>
+        </div>
       </div>
       <figure class="hero-figure">
-        <a class="zoom" href="figures/overview.webp" aria-label="Enlarge project overview">
-          <img src="figures/overview.webp" width="2602" height="982" fetchpriority="high" alt="A filmstrip of observed frames feeds SurgMotion V2. The model can track phases, actions and bleeding, narrate, answer questions and assess skill.">
+        <a class="zoom" href="figures/overview.webp" aria-label="Enlarge research overview" data-alt="Observed video frames feed SurgMotion V2. The diagram groups its seven tasks into perception, understanding and interaction.">
+          <img src="figures/ink-hero.webp" width="1536" height="1024" fetchpriority="high" alt="A filmstrip of surgical frames curls toward a brain and a surgeon at a monitor.">
+          <span>Full overview ↗</span>
         </a>
       </figure>
     </section>
@@ -73,49 +82,24 @@
     <section id="demo" class="chapter split abstract" aria-labelledby="abstract-title">
       <div>
         <h2 id="abstract-title">Abstract</h2>
-        <p>When does a surgical phase change? When is there enough evidence to answer a question? How well did a trainee handle the instruments? Each question needs a different span of video.</p>
-        <p>We developed SurgMotion V2 to process surgical recordings in order. It reads fine details from each frame and carries a compact memory of up to <strong>3,600 frames</strong>, or one hour at one frame per second. Seven tasks share this architecture. We evaluate each with a separately adapted model.</p>
-        <p>Across ten workflow datasets, V2 achieved <strong>82.09% mean macro-F1</strong>. In streaming question answering, the timely response rate was 62.75% and silence accuracy was 90.20%.</p>
+        <p>Surgical video models need to recognize brief actions and follow an operation over time. We developed SurgMotion V2 to read frames in sequence. It preserves fine detail from the current frame and maintains a compact history of up to <strong>3,600 frames</strong>, or one hour at one frame per second.</p>
+        <p>We adapted the same architecture separately for seven tasks. Across ten surgical phase datasets, V2 achieved <strong>82.09% mean macro-F1</strong>. In streaming question answering, the timely response rate was 62.75% and silence accuracy was 90.20%.</p>
       </div>
       <figure>
-        <video id="overview-video" controls playsinline preload="none" poster="../assets/v2-caption-demo.webp" src="../assets/v2-caption-demo.mp4" aria-label="Streaming captioning across three surgical procedures">
-          <a href="../assets/v2-caption-demo.mp4">Open the captioning demo</a>
-        </video>
+        <div class="film">
+          <video id="overview-video" controls playsinline preload="none" poster="../assets/v2-caption-preview.webp" src="../assets/v2-caption-demo.mp4" aria-label="Streaming captioning across three surgical procedures">
+            <a href="../assets/v2-caption-demo.mp4">Open the captioning demo</a>
+          </video>
+          <button class="play-demo" aria-label="Play captioning overview" aria-controls="overview-video" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg></button>
+        </div>
         <figcaption>Streaming captions during gallbladder, pancreatic and lung surgery <span>0:39</span></figcaption>
       </figure>
     </section>
 
-    <section id="method" class="chapter" aria-labelledby="method-title">
-      <h2 id="method-title">Model architecture</h2>
-      <div class="split method-grid">
-        <figure>
-          <a class="zoom" href="figures/architecture.webp" aria-label="Enlarge architecture diagram">
-            <img loading="lazy" src="figures/architecture.webp" width="1950" height="2325" alt="Frame-local cross-attention and causal self-attention share a decoder. Training passes cached state across chunks. Three readout modes serve seven tasks.">
-          </a>
-          <figcaption>Figure 2. Sequence modeling, attention and task-specific readouts.</figcaption>
-        </figure>
-        <div>
-          <p>A 64-frame clip spans just over a minute at 1 fps. In a sample of 885 recordings, the median duration was 27.55 minutes. Rebuilding a clip for every prediction would encode the same frames many times.</p>
-          <ol class="steps">
-            <li><strong>Read each frame.</strong> A vision transformer encodes the image. Cross-attention reads local details such as the tip of an instrument.</li>
-            <li><strong>Keep the history compact.</strong> Only a frame summary and task slots enter the persistent self-attention cache. During training, adjacent chunks share this history while gradients stop at the boundary.</li>
-            <li><strong>Choose when to respond.</strong> Fixed slots score each frame. A gate controls when the model speaks. Caption text stays in memory as the sentence continues. The model clears each answer after the query. A final slot reads the complete interval for retrospective questions or skill ratings.</li>
-          </ol>
-          <div class="memory">
-            <h3>Memory comparison</h3>
-            <label for="minutes">Video duration at 1 fps <output for="minutes" id="duration">60 min · 3,600 frames</output></label>
-            <input type="range" min="1" max="60" value="60" id="minutes" aria-describedby="cache-note">
-            <div class="meter"><span>Direct patch tokens</span><strong id="direct">23.89 GB</strong><div><i></i></div></div>
-            <div class="meter highlight"><span>SurgMotion V2</span><strong id="compact">2.52 GB</strong><div><i></i></div></div>
-            <p class="note" id="cache-note">Estimated self-attention KV cache for one sequence, using 180 versus 19 positions per frame. The estimate excludes weights and activations. It covers cache size only.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="benchmarks" class="chapter" aria-labelledby="benchmarks-title">
-      <h2 id="benchmarks-title">Benchmarks</h2>
-      <p class="lead">Select a task to compare models and datasets. We report each task in its own units and separate zero-shot evaluation from supervised adaptation where the study distinguishes them.</p>
+      <span class="plate instrument" aria-hidden="true"></span>
+      <h2 id="benchmarks-title">Experimental results</h2>
+      <p class="lead">Select a task to compare models by dataset and evaluation setting.</p>
       <div class="choices" id="task-picker" role="group" aria-label="Benchmark tables" hidden>
         <button data-task="all" aria-pressed="true">All tasks</button>
         <button data-task="phase">Phase</button>
@@ -157,8 +141,35 @@
       </div>
     </section>
 
+    <section id="videos" class="chapter" aria-labelledby="videos-title">
+      <span class="plate reel" aria-hidden="true"></span>
+      <h2 id="videos-title">Video demonstrations</h2>
+      <p class="lead">Compare captions as the procedure unfolds, or replay four video questions in English and Chinese.</p>
+      <div class="gallery">
+        <figure>
+          <video id="gallery-video" controls playsinline preload="none" poster="../assets/v2-caption-baselines.webp" src="../assets/v2-caption-baselines.mp4" aria-label="Gallbladder surgery caption comparison">
+            <a href="../assets/v2-caption-baselines.mp4">Open the baseline comparison</a>
+          </video>
+          <figcaption id="gallery-caption" aria-live="polite">Gallbladder surgery. This 70-second excerpt compares captions from eight models on the same video.</figcaption>
+        </figure>
+        <div class="playlist" hidden>
+          <div class="filters">
+            <div role="group" aria-label="Demonstration type">
+              <button data-category="caption" aria-pressed="true">Captioning</button>
+              <button data-category="vqa" aria-pressed="false">Video QA</button>
+            </div>
+            <div class="languages" role="group" aria-label="Video QA language" hidden>
+              <button data-language="en" aria-pressed="true">English</button>
+              <button data-language="zh" lang="zh" aria-pressed="false">中文</button>
+            </div>
+          </div>
+          <div id="clips" role="group" aria-label="Select a video"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="examples" class="chapter" aria-labelledby="examples-title">
-      <h2 id="examples-title">Examples</h2>
+      <h2 id="examples-title">Case studies</h2>
       <nav aria-label="Case studies" class="case-links">
         <a href="#phase">Phase recognition</a>
         <a href="#triplet">Triplets</a>
@@ -231,8 +242,8 @@
               </video>
             </div>
             <div class="case-picker case-picker-inline" data-picker hidden role="group" aria-label="Select a captioning replay">
-              <button type="button" aria-pressed="true" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-stapler" data-detail="V2 completes “The stapler is fired.” at 1.0 s of source video.">Stapler firing</button>
-              <button type="button" aria-pressed="false" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-closure" data-detail="V2 completes “The surgeon is closing the peritoneal opening.” at 1.5 s of source video.">Peritoneal closure</button>
+              <button type="button" aria-pressed="true" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-stapler" data-duration="0:06" data-subject="Frame-by-frame replay" data-detail="V2 completes “The stapler is fired.” at 1.0 s of source video.">Stapler firing</button>
+              <button type="button" aria-pressed="false" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-closure" data-duration="0:11" data-subject="Frame-by-frame replay" data-detail="V2 completes “The surgeon is closing the peritoneal opening.” at 1.5 s of source video.">Peritoneal closure</button>
             </div>
             <p class="result-note commentary-caption" id="commentary-caption" aria-live="polite" data-detail>V2 completes “The stapler is fired.” at 1.0 s of source video.</p>
           </div>
@@ -288,15 +299,25 @@
             </div>
           </div>
           <div class="demo-info">
+            <div class="filters">
+              <div class="languages" role="group" aria-label="Case video language" hidden>
+                <button data-language="en" aria-pressed="true">English</button>
+                <button data-language="zh" lang="zh" aria-pressed="false">中文</button>
+              </div>
+            </div>
             <div class="case-picker" data-picker hidden role="group" aria-label="Select a video question answering case">
-              <button type="button" aria-pressed="true" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-sponge" data-detail="How many sponges are inserted into the abdomen in this video?" data-answer="5">Five sponge insertions</button>
-              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-clips" data-detail="What is the maximum number of clips visible in the same frame?" data-answer="4">Four clips in one frame</button>
-              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-objects" data-detail="How many distinct foreign object classes appear in this video?" data-answer="2">Two foreign object classes</button>
-              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-order" data-detail="In what order do the foreign object classes first appear?" data-answer="Clip, External drain">First appearance order</button>
+              <button type="button" aria-pressed="true" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-sponge" data-duration="0:23" data-subject="Count insertions"
+                data-question-zh="这段手术视频中一共向腹腔放入了多少块海绵？" data-answer-zh="5" data-detail="How many sponges are inserted into the abdomen in this video?" data-answer="5">Five sponge insertions</button>
+              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-clips" data-duration="0:15" data-subject="Count visible clips"
+                data-question-zh="单帧画面中最多同时出现多少个手术夹？" data-answer-zh="4" data-detail="What is the maximum number of clips visible in the same frame?" data-answer="4">Four clips in one frame</button>
+              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-objects" data-duration="0:15" data-subject="Identify object classes"
+                data-question-zh="这段视频中出现了多少种不同类别的异物？" data-answer-zh="2" data-detail="How many distinct foreign object classes appear in this video?" data-answer="2">Two foreign object classes</button>
+              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-order" data-duration="0:16" data-subject="Track the sequence"
+                data-question-zh="各类异物首次出现的顺序是什么？" data-answer-zh="手术夹、外部引流管" data-detail="In what order do the foreign object classes first appear?" data-answer="Clip, External drain">First appearance order</button>
             </div>
             <div class="demo-caption" id="vqa-caption" aria-live="polite" aria-atomic="true">
               <p data-detail>How many sponges are inserted into the abdomen in this video?</p>
-              <p class="answer"><span>V2 answer</span> <strong data-answer>5</strong></p>
+              <p class="answer"><span id="answer-label">V2 answer</span> <strong data-answer>5</strong></p>
             </div>
             <p class="source-caption">HeiCo · Laparoscopic sigmoid resection</p>
           </div>
@@ -339,12 +360,42 @@
       </article>
     </section>
 
+    <section id="method" class="chapter" aria-labelledby="method-title">
+      <span class="plate tokens" aria-hidden="true"></span>
+      <h2 id="method-title">Model architecture</h2>
+      <div class="split method-grid">
+        <figure>
+          <a class="zoom" href="figures/architecture.webp" aria-label="Enlarge architecture diagram">
+            <img loading="lazy" src="figures/architecture.webp" width="1950" height="2325" alt="Frame-local cross-attention and causal self-attention share a decoder. Training passes cached state across chunks. Three readout modes serve seven tasks.">
+          </a>
+          <figcaption>Figure 2. Sequence modeling, attention and task-specific readouts.</figcaption>
+        </figure>
+        <div>
+          <p>A 64-frame clip spans just over a minute at 1 fps. In a sample of 885 recordings, the median duration was 27.55 minutes. Rebuilding a clip for every prediction would encode the same frames many times.</p>
+          <ol class="steps">
+            <li><strong>Read each frame.</strong> A vision transformer encodes the image. Cross-attention reads local details such as the tip of an instrument.</li>
+            <li><strong>Keep the history compact.</strong> Only a frame summary and task slots enter the persistent self-attention cache. During training, adjacent chunks share this history while gradients stop at the boundary.</li>
+            <li><strong>Choose when to respond.</strong> Fixed slots score each frame. A gate controls when the model speaks. Caption text stays in memory as the sentence continues. The model clears each answer after the query. A final slot reads the complete interval for retrospective questions or skill ratings.</li>
+          </ol>
+          <div class="memory">
+            <h3>Memory comparison</h3>
+            <label for="minutes">Video duration at 1 fps <output for="minutes" id="duration">60 min · 3,600 frames</output></label>
+            <input type="range" min="1" max="60" value="60" id="minutes" aria-describedby="cache-note">
+            <div class="meter"><span>Direct patch tokens</span><strong id="direct">23.89 GB</strong><div><i></i></div></div>
+            <div class="meter highlight"><span>SurgMotion V2</span><strong id="compact">2.52 GB</strong><div><i></i></div></div>
+            <p class="note" id="cache-note">Estimated self-attention KV cache for one sequence, using 180 versus 19 positions per frame. The estimate excludes weights and activations. It covers cache size only.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="citation" class="chapter" aria-labelledby="citation-title">
       <div class="table-heading">
         <h2 id="citation-title">Citation</h2>
-        <button id="copy" class="button" hidden>Copy BibTeX</button>
+        <a class="checkpoint" href="https://huggingface.co/CAIR-HKISI/SurgMotion-V2-Preview" target="_blank" rel="noopener">Hugging Face checkpoints ↗</a>
       </div>
       <p class="citation-text">Jinlin Wu, Julien Quarez, Haotian Zheng, et al. <em>SurgMotion-V2: Video-native multimodal sequence learning for continuous surgical video understanding.</em> Research manuscript, 2026.</p>
+      <button id="copy" class="button" hidden>Copy BibTeX</button>
       <details class="bib">
         <summary>View BibTeX</summary>
         <pre id="bibtex">@unpublished{wu2026surgmotionv2,
@@ -380,7 +431,7 @@
 }</pre>
       </details>
       <p class="note" id="copy-status" role="status"></p>
-      <p class="note">The <a href="https://huggingface.co/CAIR-HKISI/SurgMotion-V2-Preview">preview checkpoints</a> require access through Hugging Face. These retrospective studies do not establish clinical safety or real-time performance on a deployed system.</p>
+      <p class="note"><a href="https://huggingface.co/CAIR-HKISI/SurgMotion-V2-Preview/tree/main" target="_blank" rel="noopener">View checkpoint files ↗</a> on Hugging Face. Downloading the weights requires access approval. These retrospective studies do not establish clinical safety or real-time performance on a deployed system.</p>
       <a href="figures/institutions.jpg" class="zoom partners" aria-label="Enlarge collaborating institution logos"><img loading="lazy" src="figures/institutions.jpg" width="2940" height="326" alt="CAIR, Peking Union Medical College Hospital, Guangdong 999 Brain Hospital, the First Affiliated Hospital of Sun Yat-sen University, HKU–Shenzhen Hospital, Prince of Wales Hospital and Shandong Provincial Hospital."></a>
     </section>
   </main>

@@ -1,6 +1,6 @@
 # SurgMotion project website
 
-The [SurgMotion V1 project](https://surgmotion.cares-copilot.com/v1.html) and the SurgMotion V2 research page share a two-version homepage. V2 presents the study, model architecture, seven task families, benchmark tables, case studies and a manuscript citation.
+The [SurgMotion V1 project](https://surgmotion.cares-copilot.com/v1.html) and the SurgMotion V2 research page share a two-version homepage. The V2 abstract leads directly into experimental results across seven tasks, followed by video demonstrations, case studies, model architecture and citation.
 
 ## Run locally
 
@@ -22,8 +22,8 @@ Open the [homepage](http://127.0.0.1:8427/) or the [V2 project](http://127.0.0.1
 | `site/v2/index.html`, `site/v2/project.css` | Research page, overview table, case studies and citation |
 | `site/v2/results.js` | Benchmark rows in manuscript order and precision |
 | `site/v2/project.js` | Dataset selectors, cache estimate, timeline viewer, figure zoom, navigation and citation copy |
-| `site/v2/figures/` | Web copies of individual paper figures and selected case frames |
-| `site/assets/`, `site/showcase.js` | Homepage covers, seven recorded video demos, posters and playback controls |
+| `site/v2/figures/` | Paper figures, selected case frames and pen-and-watercolor illustrations |
+| `site/assets/`, `site/showcase.js` | Homepage covers, eight demos across 12 MP4 files, posters and playback controls |
 
 ## Results and media
 
@@ -40,14 +40,18 @@ The results follow Tables 2–12 of *SurgMotion-V2: Video-native multimodal sequ
 | [Offline QA](http://127.0.0.1:8427/v2/index.html#vqa) | Table 8 and Figure D7. ORena FOCUS covers HeiCo and LapChole. The four replays show selected moments from HeiCo recordings. |
 | [Skill assessment](http://127.0.0.1:8427/v2/index.html#skill) | Table 7 and Figure C4. Aggregate scores use AIxSuture, LASANA and JIGSAWS. The worked example shows individual AIxSuture ratings. |
 
-The V1 cover comes from the original project. The V2 homepage retains the separate project illustration. The seven MP4 demos come from the November 2026 presentation. The source presentation, manuscript PDF, internal reports and raw material archive are outside the site. Hospital results are aggregate values from the manuscript. Confirm external release permission for cohort results and benchmark media before publishing.
+The V1 cover comes from the original project. The V2 homepage retains the separate project illustration. The V2 research page uses an illustrated cover. Select **Full overview** to inspect the original research figure.
+
+The [video gallery](http://127.0.0.1:8427/v2/index.html#videos) uses 12 MP4 files from the November 2026 presentation. It groups four captioning examples and four HeiCo questions, each with an English and a Chinese recording. The baseline comparison uses the 70 seconds of intact video from slide 37. The embedded file ends before the advertised 5:04 duration.
+
+The source presentation, manuscript PDF, internal reports and raw material archive are outside the site. Hospital results are aggregate values from the manuscript. Confirm external release permission for cohort results and benchmark media before publishing.
 
 ## Browser checks
 
 - Verify both homepage links and the footer fit at desktop and phone sizes.
 - Open the V2 author list, play the overview and enlarge the architecture diagram. At 60 minutes the two cache estimates should read 23.89 GB and 2.52 GB.
 - Switch between all tasks and hospital cohorts. Change datasets and verify model rows, metric headings and evaluation groups together.
-- Select a phase recording and follow its comparison link. Switch caption and QA clips while a video is playing. Only one player should remain active.
+- Select a phase recording and follow its comparison link. Switch caption and QA clips while a video is playing. Only one player should remain active. Switch between English and Chinese in a QA replay and check that the question, answer and video change together without resetting playback.
 - Open the citation and copy the complete BibTeX entry.
 
 The [original acceptance screenshots](docs/screenshots/) document the earlier layout.
