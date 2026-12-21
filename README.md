@@ -1,10 +1,10 @@
-# SurgMotion Project Website
+# SurgMotion project website
 
-The SurgMotion homepage introduces both project versions. The V1 image opens the original project page. The V2 image opens a results page with seven playable demos and benchmarks for video question answering, streaming captioning, phase recognition, and surgical skill assessment.
+The [SurgMotion V1 project](https://surgmotion.cares-copilot.com/v1.html) and the SurgMotion V2 research page share a two-version homepage. V2 presents the study, model architecture, seven task families, benchmark tables, case studies and a manuscript citation.
 
 ## Run locally
 
-The site uses plain HTML, CSS, and JavaScript. Clone the repository and serve `site/` with Python 3.
+The site uses HTML, CSS and JavaScript without a build step. Serve the `site/` directory as the document root.
 
 ```sh
 git clone https://github.com/powerpan/surgmotion_web.git
@@ -12,42 +12,52 @@ cd surgmotion_web
 python3 -m http.server 8427 --bind 127.0.0.1 --directory site
 ```
 
-Open the [homepage](http://127.0.0.1:8427/) or go directly to the [V2 results page](http://127.0.0.1:8427/v2/index.html). `site/` is the document root for static hosting.
+Open the [homepage](http://127.0.0.1:8427/) or the [V2 project](http://127.0.0.1:8427/v2/index.html). All figures, posters and demos are local. The [preview checkpoints](https://huggingface.co/CAIR-HKISI/SurgMotion-V2-Preview) require Hugging Face access.
 
 ## Project layout
 
 | Path | Contents |
 | --- | --- |
-| `site/index.html` | Homepage with links to V1 and V2 |
-| `site/v2/index.html` | V2 overview, video demos, and benchmark results |
-| `site/styles.css` | Times New Roman typography and responsive layouts |
-| `site/showcase.js` | Case selection and video playback coordination |
-| `site/assets/` | Cover figures, video posters, and MP4 demos |
-| `docs/screenshots/` | Browser acceptance screenshots |
+| `site/index.html`, `site/styles.css` | Version selector, shared layout and Times New Roman typography |
+| `site/v2/index.html`, `site/v2/project.css` | Research page, overview table, case studies and citation |
+| `site/v2/results.js` | Benchmark rows in manuscript order and precision |
+| `site/v2/project.js` | Dataset selectors, cache estimate, timeline viewer, figure zoom, navigation and citation copy |
+| `site/v2/figures/` | Web copies of individual paper figures and selected case frames |
+| `site/assets/`, `site/showcase.js` | Homepage covers, seven recorded video demos, posters and playback controls |
 
-## Acceptance screenshots
+## Results and media
 
-### Desktop homepage · 1440 × 900
+The results follow Tables 2–12 of *SurgMotion-V2: Video-native multimodal sequence learning for continuous surgical video understanding* (Wu et al., December 2026 manuscript). Each task uses a separately adapted checkpoint. The BibTeX entry describes the supplied manuscript. Replace it with the publication record when available.
 
-Both version links, cover figures, and the footer fit in the initial viewport. The two rows share the same left-text, right-image layout.
+| Section | Source and interpretation |
+| --- | --- |
+| [Architecture](http://127.0.0.1:8427/v2/index.html#method) | Figures 1a and 2. The duration slider uses 36,864 bytes per cached position, 180 patch positions or 19 compact positions per frame, one sequence at 1 fps and decimal GB. It estimates persistent self-attention KV storage only. |
+| [Phase recognition](http://127.0.0.1:8427/v2/index.html#phase) | Tables 2–4 and 10–11. Public validation results weight ten datasets equally. The timeline plate from the materials package shows individual recordings, as in Figure C1. |
+| [Action triplets](http://127.0.0.1:8427/v2/index.html#triplet) | Table 5 uses the five-video validation split. The CholecT45 frame and output come from a separate diagnostic run in the materials package. |
+| [Bleeding recognition](http://127.0.0.1:8427/v2/index.html#bleeding) | Table 12 and three LC-HemSeg frames from Figure D8a. The two external cohorts use zero-shot transfer. |
+| [Captioning](http://127.0.0.1:8427/v2/index.html#commentary) | Table 6. The 85.28% figure is the automated preference for V2 over its original backbone on SurgLaVi. Composite ratings and pairwise votes are different metrics. |
+| [Streaming QA](http://127.0.0.1:8427/v2/index.html#streaming) | Table 9 and Figure C2. The study split covers 726 query steps in 66 cases, with timing evaluated on 51 groups. |
+| [Offline QA](http://127.0.0.1:8427/v2/index.html#vqa) | Table 8 and Figure D7. ORena FOCUS covers HeiCo and LapChole. The four replays show selected moments from HeiCo recordings. |
+| [Skill assessment](http://127.0.0.1:8427/v2/index.html#skill) | Table 7 and Figure C4. Aggregate scores use AIxSuture, LASANA and JIGSAWS. The worked example shows individual AIxSuture ratings. |
 
-![SurgMotion homepage at 1440 × 900](docs/screenshots/home-desktop.jpg)
+The V1 cover comes from the original project. The V2 homepage retains the separate project illustration. The seven MP4 demos come from the November 2026 presentation. The source presentation, manuscript PDF, internal reports and raw material archive are outside the site. Hospital results are aggregate values from the manuscript. Confirm external release permission for cohort results and benchmark media before publishing.
 
-### Mobile homepage · 390 × 844
+## Browser checks
 
-In portrait, the text appears above the corresponding image. Both versions and the footer fit in the initial viewport. The same checks passed at 320 × 568 in portrait and 568 × 320 in landscape.
+- Verify both homepage links and the footer fit at desktop and phone sizes.
+- Open the V2 author list, play the overview and enlarge the architecture diagram. At 60 minutes the two cache estimates should read 23.89 GB and 2.52 GB.
+- Switch between all tasks and hospital cohorts. Change datasets and verify model rows, metric headings and evaluation groups together.
+- Select a phase recording and follow its comparison link. Switch caption and QA clips while a video is playing. Only one player should remain active.
+- Open the citation and copy the complete BibTeX entry.
 
-<img src="docs/screenshots/home-mobile.jpg" alt="SurgMotion homepage at 390 × 844" width="390">
+The [original acceptance screenshots](docs/screenshots/) document the earlier layout.
 
-### V2 video question answering
+<details>
+<summary>Earlier homepage and video QA screenshots</summary>
 
-Selecting **Four clips in one frame** updates the clip, question, and model answer. The 15-second clip played in the browser. ORena FOCUS results appear below the demo. The separate captioning replay selector was also tested.
+![Earlier desktop homepage](docs/screenshots/home-desktop.jpg)
 
-![V2 video question answering case selector and ORena FOCUS accuracy](docs/screenshots/v2-video-qa.jpg)
+<img src="docs/screenshots/home-mobile.jpg" alt="Earlier mobile homepage" width="390">
 
-## Media and results
-
-- The V1 cover comes from the original SurgMotion project overview. [SurgMotion V1 project page](https://surgmotion.cares-copilot.com/)
-- The V2 homepage uses the streaming model illustration. The architecture figure on the results page and the video demos come from the SurgMotion V2 project presentation. The architecture figure credits the Wikimedia Commons operating-room photo under CC BY-SA 3.0 and the timeline frames to PitVis. The ORena video question-answering examples use HeiCo footage.
-- The captioning percentages are automated pairwise preference scores from machine-generated reference captions. The highlighted 85.28% is the comparison with the original CASA-3B backbone. Phase recognition reports accuracy and F1 against SurgMotion-V1-G on BernBypass70 and StrasBypass70.
-- The skill assessment section summarizes the rubric-based workflow and selected AIX and LASANA validation results. It lists JIGSAWS results with the evaluation set for each configuration. The knot-tying images come from the skill assessment material in the V2 presentation.
+![Earlier ORena FOCUS replay](docs/screenshots/v2-video-qa.jpg)
+</details>

@@ -3,220 +3,395 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Watch SurgMotion V2 demonstrations and explore results in surgical video question answering, streaming captioning, phase recognition, and skill assessment.">
-  <title>SurgMotion V2 · Results</title>
+  <meta name="description" content="SurgMotion V2 processes surgical video in sequence. Explore its architecture, seven tasks, benchmark results and recorded examples.">
+  <title>SurgMotion V2 · Continuous surgical video understanding</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
   <script src="../showcase.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="project.js" defer></script>
 </head>
-<body>
+<body class="project">
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="../index.html">Surg<span>Motion</span></a>
-      <nav class="nav" aria-label="V2 results">
-        <a href="#vqa">Video Q&amp;A</a>
-        <a href="#commentary">Captioning</a>
-        <a href="#phase">Phase recognition</a>
-        <a href="#skill">Skill assessment</a>
+      <a class="wordmark" href="../index.html" aria-label="SurgMotion home">Surg<span>Motion</span></a>
+      <button class="menu" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+      <nav id="sections" aria-label="Project sections">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#examples">Examples</a>
+        <a href="#citation">Citation</a>
+        <a class="previous" href="https://surgmotion.cares-copilot.com/v1.html">V1 ↗</a>
       </nav>
     </div>
   </header>
 
-  <main class="shell results-main">
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="intro-copy">
-        <h1 id="intro-title">SurgMotion <span>V2</span></h1>
-        <p>SurgMotion V2 uses a sliding visual window to answer questions, generate captions as video frames arrive, and identify surgical phases.</p>
-        <a class="primary-link" href="#vqa">Explore results
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v13m-6-6 6 6 6-6"/></svg>
+  <main class="shell">
+    <section id="overview" aria-labelledby="title">
+      <h1 id="title">SurgMotion <span>V2</span></h1>
+      <p class="subtitle">Video-native multimodal sequence learning for continuous surgical video understanding</p>
+      <div class="byline">
+        <span>Jinlin Wu, Julien Quarez, Haotian Zheng, et al.</span>
+        <details>
+          <summary>All authors &amp; affiliations</summary>
+          <div class="contributors">
+            <p><span>Jinlin Wu<sup>1</sup></span>, <span>Julien Quarez<sup>2</sup></span>, <span>Haotian Zheng<sup>3</sup></span>, <span>Rui Tang<sup>4</sup></span>, <span>Wei Pan<sup>5</sup></span>, <span>Jing Dai<sup>6</sup></span>, <span>Miao Xu<sup>1</sup></span>, <span>Alejandro Granados<sup>2</sup></span>, <span>Fei Zhu<sup>1</sup></span>, <span>Yaxin Hu<sup>1</sup></span>, <span>Jinpeng Li<sup>7</sup></span>, <span>Huarui Wu<sup>8</sup></span>, <span>Tao Shi<sup>9</sup></span>, <span>Tao Lin<sup>9</sup></span>, <span>Xiaofan Ye<sup>10</sup></span>, <span>Lei Shi<sup>11</sup></span>, <span>Huai Liao<sup>12</sup></span>, <span>Ming Feng<sup>13</sup></span>, <span>Linbo Cai<sup>9</sup></span>, <span>Danny T. M. Chan<sup>14</sup></span>, <span>Wai S. Poon<sup>10</sup></span>, <span>Sebastien Ourselin<sup>2</sup></span>, <span>Gaofeng Meng<sup>1,15,16</sup></span>, <span>Dong Yi<sup>1</sup></span>, <span>Zhen Lei<sup>1,15,16</sup></span>, <span>Hongbin Liu<sup>1,15</sup></span></p>
+            <ol>
+              <li>Centre for Artificial Intelligence and Robotics, Hong Kong Institute of Science &amp; Innovation, Chinese Academy of Sciences, Hong Kong, China.</li>
+              <li>School of Biomedical Engineering &amp; Imaging Sciences, King’s College London, London, UK.</li>
+              <li>City University of Hong Kong, Hong Kong, China.</li>
+              <li>The University of Hong Kong, Hong Kong, China.</li>
+              <li>The Hong Kong University of Science and Technology, Hong Kong, China.</li>
+              <li>Dalian University of Technology, Dalian, China.</li>
+              <li>Center for Biometrics and Security Research, Institute of Automation, Chinese Academy of Sciences, Beijing, China.</li>
+              <li>Shanghai United Imaging Intelligence Co., Ltd., Shanghai, China.</li>
+              <li>Department of Neurosurgery, Guangdong 999 Brain Hospital, Guangzhou, China.</li>
+              <li>Neuromedical Centre, The University of Hong Kong–Shenzhen Hospital, Shenzhen, China.</li>
+              <li>Department of Gastroenterology, Shandong Provincial Hospital Affiliated to Shandong First Medical University, Jinan, Shandong, 250021, China.</li>
+              <li>Department of Respiratory Medicine, The First Affiliated Hospital of Sun Yat-sen University, Guangzhou, China.</li>
+              <li>Department of Neurosurgery, Peking Union Medical College Hospital, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, China.</li>
+              <li>Division of Neurosurgery, Department of Surgery, Prince of Wales Hospital, The Chinese University of Hong Kong, Hong Kong, China.</li>
+              <li>State Key Laboratory of Multimodal Artificial Intelligence Systems, Institute of Automation, Chinese Academy of Sciences, Beijing, China.</li>
+              <li>University of Chinese Academy of Sciences, Beijing, China.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="#demo" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Watch demo</a>
+        <a class="button" href="https://huggingface.co/CAIR-HKISI/SurgMotion-V2-Preview/tree/main" target="_blank" rel="noopener">Checkpoints ↗</a>
+        <a class="button" href="#citation">Cite</a>
+      </div>
+      <figure class="hero-figure">
+        <a class="zoom" href="figures/overview.webp" aria-label="Enlarge project overview">
+          <img src="figures/overview.webp" width="2602" height="982" fetchpriority="high" alt="A filmstrip of observed frames feeds SurgMotion V2. The model can track phases, actions and bleeding, narrate, answer questions and assess skill.">
         </a>
-      </div>
-      <figure class="intro-media">
-        <div class="media-frame">
-          <video controls playsinline preload="none" poster="../assets/v2-caption-demo.webp" src="../assets/v2-caption-demo.mp4" aria-label="Streaming captioning across three surgical procedures">
-            <a href="../assets/v2-caption-demo.mp4">Open the streaming captioning video</a>
-          </video>
-        </div>
-        <figcaption>Streaming captioning across three procedures <span>0:39</span></figcaption>
       </figure>
     </section>
 
-    <dl class="stat-strip intro-stats">
-      <div><dt>Frame context window</dt><dd>3,600</dd></div>
-      <div><dt>Videos in experimental corpus</dt><dd>3,657</dd></div>
-      <div><dt>Hours in experimental corpus</dt><dd>1,215</dd></div>
-    </dl>
-
-    <section class="result-section" id="vqa" aria-labelledby="vqa-title">
-      <h2 id="vqa-title">Surgical video question answering</h2>
-      <p class="section-lead">The ORena FOCUS benchmark asks questions about individual frames, short segments, and full procedures. The cases below show model answers on HeiCo surgical footage.</p>
-      <div class="demo-grid" data-showcase>
-        <div class="demo-player">
-          <div class="media-frame">
-            <video id="vqa-video" controls playsinline preload="none" poster="../assets/v2-vqa-sponge.webp" src="../assets/v2-vqa-sponge.mp4" aria-label="Five sponge insertions">
-              <a href="../assets/v2-vqa-sponge.mp4">Open the sponge insertion video</a>
-            </video>
-          </div>
-        </div>
-        <div class="demo-info">
-          <div class="case-picker" data-picker hidden role="group" aria-label="Select a video question answering case">
-            <button type="button" aria-pressed="true" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-sponge" data-detail="How many sponges are inserted into the abdomen in this video?" data-answer="5">Five sponge insertions</button>
-            <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-clips" data-detail="What is the maximum number of clips visible in the same frame?" data-answer="4">Four clips in one frame</button>
-            <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-objects" data-detail="How many distinct foreign object classes appear in this video?" data-answer="2">Two foreign object classes</button>
-            <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-order" data-detail="In what order do the foreign object classes first appear?" data-answer="Clip, External drain">First appearance order</button>
-          </div>
-          <div class="demo-caption" id="vqa-caption" aria-live="polite" aria-atomic="true">
-            <p data-detail>How many sponges are inserted into the abdomen in this video?</p>
-            <p class="answer"><span>V2 answer</span> <strong data-answer>5</strong></p>
-          </div>
-          <p class="source-caption">HeiCo · Laparoscopic sigmoid resection</p>
-        </div>
-      </div>
-      <div class="score-panel">
-        <div class="score-heading">
-          <h3>ORena FOCUS public test</h3>
-          <p>Accuracy on 15,633 questions from HeiCo and LapChole.</p>
-        </div>
-        <dl class="stat-strip score-stats">
-          <div><dt>Overall</dt><dd>52.00%</dd></div>
-          <div><dt>Frame</dt><dd>54.14%</dd></div>
-          <div><dt>Segment</dt><dd>55.39%</dd></div>
-          <div><dt>Procedure</dt><dd>40.93%</dd></div>
-        </dl>
-        <p class="result-note">Question routing was applied only to procedure inference. Overall accuracy was 51.59% without routing. Qwen3.5-4B scored 17.88% with thinking disabled.</p>
-      </div>
-    </section>
-
-    <section class="result-section" id="commentary" aria-labelledby="commentary-title">
-      <h2 id="commentary-title">Streaming captioning</h2>
-      <p class="section-lead">SurgMotion V2 generates captions as frames arrive. In the replays, the highlighted column shows the active frame and the text each model adds at that step.</p>
-      <div class="commentary-grid">
-        <div class="pairwise">
-          <h3>Overall pairwise preference</h3>
-          <p class="result-note">Share of automated judgments favoring SurgMotion V2 in each comparison on 10,845 test segments.</p>
-          <ul class="bar-list" aria-label="Overall pairwise preference for SurgMotion V2 by baseline">
-            <li class="bar-highlight">
-              <span>SurgMotion V2</span>
-              <strong>85.28%</strong>
-              <span class="bar-track" aria-hidden="true"><span style="--score: 85.28%"></span></span>
-            </li>
-            <li><span>LiveStar-8B</span><strong>79.70%</strong><span class="bar-track" aria-hidden="true"><span style="--score: 79.70%"></span></span></li>
-            <li><span>StreamingVLM</span><strong>74.75%</strong><span class="bar-track" aria-hidden="true"><span style="--score: 74.75%"></span></span></li>
-            <li><span>LiveCC-7B-Instruct</span><strong>71.30%</strong><span class="bar-track" aria-hidden="true"><span style="--score: 71.30%"></span></span></li>
-          </ul>
-          <p class="result-note">The highlighted result compares V2 with its original backbone. The judge used machine-generated reference captions and compared each pair in both orders.</p>
-        </div>
-        <div class="commentary-demo" data-showcase>
-          <div class="media-frame">
-            <video id="commentary-video" controls playsinline preload="none" poster="../assets/v2-caption-stapler.webp" src="../assets/v2-caption-stapler.mp4" aria-label="Stapler firing replay">
-              <a href="../assets/v2-caption-stapler.mp4">Open the stapler firing replay</a>
-            </video>
-          </div>
-          <div class="case-picker case-picker-inline" data-picker hidden role="group" aria-label="Select a captioning replay">
-            <button type="button" aria-pressed="true" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-stapler" data-detail="V2 completes “The stapler is fired.” at 1.0 s of source video.">Stapler firing</button>
-            <button type="button" aria-pressed="false" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-closure" data-detail="V2 completes “The surgeon is closing the peritoneal opening.” at 1.5 s of source video.">Peritoneal closure</button>
-          </div>
-          <p class="result-note commentary-caption" id="commentary-caption" aria-live="polite" data-detail>V2 completes “The stapler is fired.” at 1.0 s of source video.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="result-section phase-grid" id="phase" aria-labelledby="phase-title">
+    <section id="demo" class="chapter split abstract" aria-labelledby="abstract-title">
       <div>
-        <h2 id="phase-title">Surgical phase recognition</h2>
-        <p class="section-lead">Phase classification on two gastric bypass datasets, compared with SurgMotion-V1-G.</p>
+        <h2 id="abstract-title">Abstract</h2>
+        <p>When does a surgical phase change? When is there enough evidence to answer a question? How well did a trainee handle the instruments? Each question needs a different span of video.</p>
+        <p>We developed SurgMotion V2 to process surgical recordings in order. It reads fine details from each frame and carries a compact memory of up to <strong>3,600 frames</strong>, or one hour at one frame per second. Seven tasks share this architecture. We evaluate each with a separately adapted model.</p>
+        <p>Across ten workflow datasets, V2 achieved <strong>82.09% mean macro-F1</strong>. In streaming question answering, the timely response rate was 62.75% and silence accuracy was 90.20%.</p>
       </div>
-      <table class="result-table phase-table">
-        <caption class="sr-only">Surgical phase recognition, accuracy and F1 by dataset</caption>
-        <thead><tr><th scope="col">Dataset and metric</th><th scope="col">V1-G</th><th scope="col">V2</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">BernBypass70 <span>Accuracy</span></th><td>68.40%</td><td>83.23%</td></tr>
-          <tr><th scope="row">BernBypass70 <span>F1</span></th><td>66.10%</td><td>69.91%</td></tr>
-          <tr><th scope="row">StrasBypass70 <span>Accuracy</span></th><td>70.20%</td><td>89.57%</td></tr>
-          <tr><th scope="row">StrasBypass70 <span>F1</span></th><td>67.60%</td><td>83.39%</td></tr>
-        </tbody>
-      </table>
+      <figure>
+        <video id="overview-video" controls playsinline preload="none" poster="../assets/v2-caption-demo.webp" src="../assets/v2-caption-demo.mp4" aria-label="Streaming captioning across three surgical procedures">
+          <a href="../assets/v2-caption-demo.mp4">Open the captioning demo</a>
+        </video>
+        <figcaption>Streaming captions during gallbladder, pancreatic and lung surgery <span>0:39</span></figcaption>
+      </figure>
     </section>
 
-    <section class="result-section" id="skill" aria-labelledby="skill-title">
-      <h2 id="skill-title">Surgical skill assessment</h2>
-      <p class="section-lead">SurgMotion V2 assesses technical skills from full surgical recordings, using the wording of the assessment rubric for each item.</p>
-
-      <div class="skill-workflow">
-        <div>
-          <h3>How the model scores a recording</h3>
-          <ol class="skill-steps">
-            <li><strong>Watch the full recording.</strong> Sample one frame per second from start to finish.</li>
-            <li><strong>Ask one question per rubric item.</strong> Name the procedure and the skill, such as respect for tissue or time and motion.</li>
-            <li><strong>Select a rubric response.</strong> Score the five allowed responses and choose the most likely one.</li>
-          </ol>
-        </div>
-        <figure class="skill-figure">
-          <img src="../assets/v2-skill-frames.webp" width="672" height="224" loading="lazy" alt="Three frames of minimally invasive instruments manipulating a suture on a training pad.">
-          <figcaption>JIGSAWS knot-tying frames</figcaption>
+    <section id="method" class="chapter" aria-labelledby="method-title">
+      <h2 id="method-title">Model architecture</h2>
+      <div class="split method-grid">
+        <figure>
+          <a class="zoom" href="figures/architecture.webp" aria-label="Enlarge architecture diagram">
+            <img loading="lazy" src="figures/architecture.webp" width="1950" height="2325" alt="Frame-local cross-attention and causal self-attention share a decoder. Training passes cached state across chunks. Three readout modes serve seven tasks.">
+          </a>
+          <figcaption>Figure 2. Sequence modeling, attention and task-specific readouts.</figcaption>
         </figure>
-      </div>
-
-      <figure class="skill-example">
-        <figcaption>Example rubric item</figcaption>
-        <dl>
-          <div><dt>Prompt</dt><dd>“This is the full recording of a suturing training exercise. Assess the surgeon’s respect for tissue.”</dd></div>
-          <div><dt>Selected rubric response</dt><dd>“Careful handling of tissue but occasionally caused inadvertent damage.”</dd></div>
-        </dl>
-      </figure>
-
-      <div class="skill-block">
-        <h3>AIX and LASANA validation</h3>
-        <p class="result-note">Selected comparisons on the validation sets used for model selection. Both SurgMotion V2 configurations are from epoch 5. Accuracy and macro F1 use the chosen rating level. Spearman ρ compares the expected rating level with the mean human rating.</p>
-        <div class="skill-tables">
-          <table class="result-table skill-table">
-            <caption>AIX validation</caption>
-            <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th><th scope="col">ρ</th></tr></thead>
-            <tbody>
-              <tr class="skill-model"><th scope="row">SurgMotion V2 <span>AIX + LASANA joint</span></th><td>0.638</td><td>0.623</td><td>0.890</td></tr>
-              <tr class="skill-model"><th scope="row">SurgMotion V2 <span>3-dataset joint</span></th><td>0.608</td><td>0.582</td><td>0.881</td></tr>
-              <tr><th scope="row">Qwen3-VL-4B <span>Fine-tuned</span></th><td>0.675</td><td>0.611</td><td>0.876</td></tr>
-            </tbody>
-          </table>
-          <table class="result-table skill-table">
-            <caption>LASANA validation</caption>
-            <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th><th scope="col">ρ</th></tr></thead>
-            <tbody>
-              <tr class="skill-model"><th scope="row">SurgMotion V2 <span>AIX + LASANA joint</span></th><td>0.517</td><td>0.419</td><td>0.736</td></tr>
-              <tr class="skill-model"><th scope="row">SurgMotion V2 <span>3-dataset joint</span></th><td>0.528</td><td>0.448</td><td>0.754</td></tr>
-              <tr><th scope="row">Qwen3-VL-4B <span>Fine-tuned</span></th><td>0.619</td><td>0.512</td><td>0.742</td></tr>
-            </tbody>
-          </table>
+        <div>
+          <p>A 64-frame clip spans just over a minute at 1 fps. In a sample of 885 recordings, the median duration was 27.55 minutes. Rebuilding a clip for every prediction would encode the same frames many times.</p>
+          <ol class="steps">
+            <li><strong>Read each frame.</strong> A vision transformer encodes the image. Cross-attention reads local details such as the tip of an instrument.</li>
+            <li><strong>Keep the history compact.</strong> Only a frame summary and task slots enter the persistent self-attention cache. During training, adjacent chunks share this history while gradients stop at the boundary.</li>
+            <li><strong>Choose when to respond.</strong> Fixed slots score each frame. A gate controls when the model speaks. Caption text stays in memory as the sentence continues. The model clears each answer after the query. A final slot reads the complete interval for retrospective questions or skill ratings.</li>
+          </ol>
+          <div class="memory">
+            <h3>Memory comparison</h3>
+            <label for="minutes">Video duration at 1 fps <output for="minutes" id="duration">60 min · 3,600 frames</output></label>
+            <input type="range" min="1" max="60" value="60" id="minutes" aria-describedby="cache-note">
+            <div class="meter"><span>Direct patch tokens</span><strong id="direct">23.89 GB</strong><div><i></i></div></div>
+            <div class="meter highlight"><span>SurgMotion V2</span><strong id="compact">2.52 GB</strong><div><i></i></div></div>
+            <p class="note" id="cache-note">Estimated self-attention KV cache for one sequence, using 180 versus 19 positions per frame. The estimate excludes weights and activations. It covers cache size only.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="skill-block">
-        <h3>JIGSAWS evaluation</h3>
-        <p class="result-note">The two SurgMotion V2 configurations were evaluated on different sets of recordings.</p>
-        <table class="result-table skill-table">
-          <caption class="sr-only">JIGSAWS results by training configuration and evaluation set</caption>
-          <thead><tr><th scope="col">Training configuration and evaluation set</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th><th scope="col">ρ</th></tr></thead>
+    <section id="benchmarks" class="chapter" aria-labelledby="benchmarks-title">
+      <h2 id="benchmarks-title">Benchmarks</h2>
+      <p class="lead">Select a task to compare models and datasets. We report each task in its own units and separate zero-shot evaluation from supervised adaptation where the study distinguishes them.</p>
+      <div class="choices" id="task-picker" role="group" aria-label="Benchmark tables" hidden>
+        <button data-task="all" aria-pressed="true">All tasks</button>
+        <button data-task="phase">Phase</button>
+        <button data-task="triplet">Triplets</button>
+        <button data-task="bleeding">Bleeding</button>
+        <button data-task="commentary">Captioning</button>
+        <button data-task="streaming">Streaming QA</button>
+        <button data-task="vqa">Video QA</button>
+        <button data-task="skill">Skill</button>
+        <button data-task="clinical">Hospital cohorts</button>
+      </div>
+      <div id="summary">
+        <table class="overview-table">
+          <caption class="sr-only">Selected V2 results by task. Follow a task name to see the examples.</caption>
+          <thead><tr><th>Task</th><th>Evaluation set</th><th>Metric</th><th>SurgMotion V2</th></tr></thead>
           <tbody>
-            <tr><th scope="row">AIX + LASANA joint <span>Zero-shot on 103 capture-1 videos</span></th><td>0.206</td><td>0.129</td><td>0.122</td></tr>
-            <tr><th scope="row">3-dataset joint <span>Trained on users B–G, evaluated on 23 videos from users H and I</span></th><td>0.348</td><td>0.280</td><td>0.454</td></tr>
+            <tr><th scope="row"><a href="#phase">Phase recognition</a></th><td>10 datasets · 172,849 frames</td><td>Mean macro-F1</td><td>82.09%</td></tr>
+            <tr><th scope="row"><a href="#triplet">Action triplets</a></th><td>CholecT45 · 11,687 frames</td><td>IVT47 mAP</td><td>37.33%</td></tr>
+            <tr><th scope="row"><a href="#bleeding">Bleeding recognition</a></th><td>LC-HemSeg · 3,912 frames</td><td>Macro-F1</td><td>38.59%</td></tr>
+            <tr><th scope="row"><a href="#commentary">Streaming captioning</a></th><td>SurgLaVi · 10,845 clips</td><td>Composite score</td><td>2.242 / 5</td></tr>
+            <tr><th scope="row"><a href="#streaming">Streaming QA</a></th><td>MSQA · 726 queries</td><td>Combined score</td><td>75.36 / 100</td></tr>
+            <tr><th scope="row"><a href="#vqa">Offline video QA</a></th><td>ORena FOCUS · 15,633 questions</td><td>Overall accuracy</td><td>52.00%</td></tr>
+            <tr><th scope="row"><a href="#skill">Skill assessment</a></th><td>AIxSuture · 62 videos</td><td>Macro-F1</td><td>69.60%</td></tr>
           </tbody>
         </table>
+        <p class="note">The workflow, triplet and skill scores use validation data. Captioning and streaming QA include automated judgments. The hospital studies report retrospective results across eight workflow cohorts and two external bleeding cohorts.</p>
       </div>
-
+      <div id="comparison" hidden>
+        <div class="table-heading">
+          <h3 id="table-title"></h3>
+          <label>Dataset <select id="dataset"></select></label>
+        </div>
+        <p class="note" id="protocol"></p>
+        <p class="note" id="scroll-hint" hidden>Scroll sideways for more metrics →</p>
+        <div class="scroll-table" role="region" aria-labelledby="table-title" tabindex="0">
+          <table id="scores" aria-describedby="protocol"></table>
+        </div>
+        <a class="jump" id="example-link" href="#examples">See example ↓</a>
+      </div>
     </section>
 
-    <details class="architecture">
-      <summary>Model architecture and context window</summary>
-      <p>The model encodes incoming video in chunks and uses cross-attention to combine visual context with text. A 3,600-frame window covers about one hour at one frame per second. The architecture groups outputs into phase and progress, question answering, commentary, skill assessment, and triplet recognition.</p>
-      <figure>
-        <a href="../assets/v2-overview.webp"><img src="../assets/v2-overview.webp" loading="lazy" width="2200" height="1334" alt="Streaming architecture showing video chunks, the visual encoder and language model, and five output task groups."></a>
-        <figcaption>Operating-room photo: Wikimedia Commons, “Endoscopic Sinus Surgery” (CC BY-SA 3.0). Timeline frames: PitVis.</figcaption>
-      </figure>
-    </details>
-  </main>
+    <section id="examples" class="chapter" aria-labelledby="examples-title">
+      <h2 id="examples-title">Examples</h2>
+      <nav aria-label="Case studies" class="case-links">
+        <a href="#phase">Phase recognition</a>
+        <a href="#triplet">Triplets</a>
+        <a href="#bleeding">Bleeding</a>
+        <a href="#commentary">Captioning</a>
+        <a href="#streaming">Streaming QA</a>
+        <a href="#vqa">Video QA</a>
+        <a href="#skill">Skill assessment</a>
+      </nav>
 
-  <footer class="site-footer shell">
+      <article id="phase" class="split">
+        <figure>
+          <a class="zoom" href="figures/phase-timelines.png" aria-label="Enlarge all ten phase timelines">
+            <span class="timeline"><img loading="lazy" src="figures/phase-timelines.png" width="2220" height="3075" alt="Validation recordings showing reference phase labels, two zero-shot systems, four attention probes and SurgMotion V2."></span>
+          </a>
+          <figcaption>Each color marks a phase within one recording. Gray marks unscored frames or phases absent from the reference.</figcaption>
+        </figure>
+        <div>
+          <h3>Surgical phase recognition</h3>
+          <p>V2 predicts a phase every second without feeding its previous label back as text. The timelines compare one recording from each of ten datasets.</p>
+          <label class="case-select" hidden>Recording
+            <select id="recording">
+              <option>Cholec80</option><option>M2CAI16</option><option>AutoLaparo</option><option>PmLR50</option>
+              <option>BernBypass70</option><option>StrasBypass70</option><option>Renji-CR</option>
+              <option>Renji-ES</option><option>Renji-GA</option><option>PitVis</option>
+            </select>
+          </label>
+          <p id="phase-case" aria-live="polite">On this Cholec80 recording, V2 reaches 96.6% accuracy. It identifies the start of clipping and cutting one second late and the end six seconds late.</p>
+          <a class="jump" href="#benchmarks" data-compare="phase">Compare phase results ↑</a>
+        </div>
+      </article>
+
+      <article id="triplet" class="split reverse">
+        <div>
+          <h3>Action triplet recognition</h3>
+          <p>One frame can show several instruments acting at once. In this CholecT45 validation example, two actions overlap.</p>
+          <dl class="readout">
+            <dt>Reference</dt><dd>Grasper → retract → gallbladder<br>Hook → dissect → cystic plate</dd>
+            <dt>Model output</dt><dd>Grasper → dissect → gallbladder</dd>
+          </dl>
+          <p class="note">This diagnostic run linked the hook’s action to the grasper and missed the second triplet. The benchmark measures complete triplets and each component separately.</p>
+          <a class="jump" href="#benchmarks" data-compare="triplet">Compare triplet results ↑</a>
+        </div>
+        <figure>
+          <img loading="lazy" src="figures/triplet.webp" width="512" height="288" alt="A grasper retracts the gallbladder as a hook dissects the cystic plate.">
+          <figcaption>CholecT45 · Laparoscopic cholecystectomy <span>12:00</span></figcaption>
+        </figure>
+      </article>
+
+      <article id="bleeding">
+        <h3>Bleeding recognition</h3>
+        <p class="lead">We classify each frame as no bleeding, oozing, active bleeding or blood pooling. In these three selected LC-HemSeg frames, V2 matched the reference label of oozing. StreamingVLM predicted no bleeding in all three.</p>
+        <div class="strip" aria-label="Three examples of oozing in LC-HemSeg">
+          <img loading="lazy" src="figures/hemseg-0.webp" width="640" height="423" alt="LC-HemSeg case 03, frame 144, labeled oozing.">
+          <img loading="lazy" src="figures/hemseg-1.webp" width="640" height="411" alt="LC-HemSeg case 09, frame 237, labeled oozing.">
+          <img loading="lazy" src="figures/hemseg-2.webp" width="640" height="411" alt="LC-HemSeg case 22, frame 311, labeled oozing.">
+        </div>
+        <p>Macro-F1 was 38.59% on LC-HemSeg. With no further training, it reached 33.45% on UIH-Bleeding-1k and 24.27% on SPH. These scores measure frame classification. They do not estimate how quickly a system could raise an alert.</p>
+        <a class="jump" href="#benchmarks" data-compare="bleeding">Compare bleeding results ↑</a>
+      </article>
+
+      <article id="commentary">
+        <h3>Streaming captioning</h3>
+        <p class="lead">Every half second, the model decides whether to add words or stay silent. It keeps earlier words in the clip’s memory so the next caption can continue a sentence.</p>
+        <div class="split caption-demo">
+          <div class="commentary-demo" data-showcase>
+            <div class="media-frame">
+              <video id="commentary-video" controls playsinline preload="none" poster="../assets/v2-caption-stapler.webp" src="../assets/v2-caption-stapler.mp4" aria-label="Stapler firing replay">
+                <a href="../assets/v2-caption-stapler.mp4">Open the stapler firing replay</a>
+              </video>
+            </div>
+            <div class="case-picker case-picker-inline" data-picker hidden role="group" aria-label="Select a captioning replay">
+              <button type="button" aria-pressed="true" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-stapler" data-detail="V2 completes “The stapler is fired.” at 1.0 s of source video.">Stapler firing</button>
+              <button type="button" aria-pressed="false" aria-controls="commentary-video commentary-caption" data-clip="v2-caption-closure" data-detail="V2 completes “The surgeon is closing the peritoneal opening.” at 1.5 s of source video.">Peritoneal closure</button>
+            </div>
+            <p class="result-note commentary-caption" id="commentary-caption" aria-live="polite" data-detail>V2 completes “The stapler is fired.” at 1.0 s of source video.</p>
+          </div>
+          <div class="preferences">
+            <h4>Pairwise preference on SurgLaVi</h4>
+            <p class="note">The judge preferred V2 to its original backbone in 85.28% of votes. The remaining bars show how often V2 was preferred to each named baseline.</p>
+            <div class="meter highlight"><span>SurgMotion V2</span><strong>85.28%</strong><div><i style="width:85.28%"></i></div></div>
+            <div class="meter"><span>LiveStar-8B</span><strong>79.70%</strong><div><i style="width:79.70%"></i></div></div>
+            <div class="meter"><span>StreamingVLM</span><strong>74.75%</strong><div><i style="width:74.75%"></i></div></div>
+            <div class="meter"><span>LiveCC-7B</span><strong>71.30%</strong><div><i style="width:71.30%"></i></div></div>
+            <a class="jump" href="#benchmarks" data-compare="commentary">Compare SurgLaVi and Atlas ↑</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="streaming" class="split reverse">
+        <div>
+          <h3>Streaming question answering</h3>
+          <p>“After finishing the current knot, what instrument will the operator use to cut the suture?”</p>
+          <p>Scissors are visible at 35 seconds. The operator brings them to the suture at 46 seconds. V2 waits through the first two queries and answers when the action begins.</p>
+          <p class="note">The MSQA test split contains 726 queries from 66 cases. Correctness uses all queries. Timeliness and silence use the 51 query sequences that test response timing.</p>
+          <a class="jump" href="#benchmarks" data-compare="streaming">Compare streaming QA results ↑</a>
+        </div>
+        <figure>
+          <div class="strip">
+            <img loading="lazy" src="figures/query-0.webp" width="216" height="121" alt="Scissors rest beside the suturing pad.">
+            <img loading="lazy" src="figures/query-1.webp" width="216" height="121" alt="The operator continues to handle the suture.">
+            <img loading="lazy" src="figures/query-2.webp" width="216" height="121" alt="The operator brings the scissors to the suture.">
+          </div>
+          <table class="compact">
+            <caption class="sr-only">Responses to the instrument question at three query times</caption>
+            <thead><tr><th>Query time</th><th>35 s</th><th>40 s</th><th>46 s</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Reference</th><td>Wait</td><td>Wait</td><td>Scissors</td></tr>
+              <tr><th scope="row">LiveCC-7B</th><td>Scissors</td><td>Scissors</td><td>Scissors</td></tr>
+              <tr><th scope="row">Qwen3.5-4B</th><td>Wait</td><td>Scissors</td><td>Scissors</td></tr>
+              <tr class="ours"><th scope="row">SurgMotion V2</th><td>Wait</td><td>Wait</td><td>Scissors</td></tr>
+            </tbody>
+          </table>
+          <figcaption>AIxSuture · MSQA test case H13A</figcaption>
+        </figure>
+      </article>
+
+      <article id="vqa">
+        <h3>Offline video question answering</h3>
+        <p class="lead">The ORena FOCUS benchmark asks questions about one frame, a segment or an entire procedure. The model sees the supplied interval before answering. These replays show the relevant moments in four HeiCo recordings.</p>
+        <div class="demo-grid" data-showcase>
+          <div class="demo-player">
+            <div class="media-frame">
+              <video id="vqa-video" controls playsinline preload="none" poster="../assets/v2-vqa-sponge.webp" src="../assets/v2-vqa-sponge.mp4" aria-label="Five sponge insertions">
+                <a href="../assets/v2-vqa-sponge.mp4">Open the sponge insertion video</a>
+              </video>
+            </div>
+          </div>
+          <div class="demo-info">
+            <div class="case-picker" data-picker hidden role="group" aria-label="Select a video question answering case">
+              <button type="button" aria-pressed="true" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-sponge" data-detail="How many sponges are inserted into the abdomen in this video?" data-answer="5">Five sponge insertions</button>
+              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-clips" data-detail="What is the maximum number of clips visible in the same frame?" data-answer="4">Four clips in one frame</button>
+              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-objects" data-detail="How many distinct foreign object classes appear in this video?" data-answer="2">Two foreign object classes</button>
+              <button type="button" aria-pressed="false" aria-controls="vqa-video vqa-caption" data-clip="v2-vqa-order" data-detail="In what order do the foreign object classes first appear?" data-answer="Clip, External drain">First appearance order</button>
+            </div>
+            <div class="demo-caption" id="vqa-caption" aria-live="polite" aria-atomic="true">
+              <p data-detail>How many sponges are inserted into the abdomen in this video?</p>
+              <p class="answer"><span>V2 answer</span> <strong data-answer>5</strong></p>
+            </div>
+            <p class="source-caption">HeiCo · Laparoscopic sigmoid resection</p>
+          </div>
+        </div>
+        <p>V2 achieved 52.00% overall accuracy. It scored 54.14% on frames, 55.39% on segments and 40.93% on complete procedures. Counting events across a long recording remained difficult, with 27.82% accuracy on aggregation questions.</p>
+        <a class="jump" href="#benchmarks" data-compare="vqa">Compare video QA results ↑</a>
+      </article>
+
+      <article id="skill" class="split reverse">
+        <div>
+          <h3>Surgical skill assessment</h3>
+          <p>We ask the model to watch the full recording, then rate each skill independently using the examiner’s rubric. The rubric changes with the dataset.</p>
+          <p>In this AIxSuture exercise, V2 matches five of seven expert ratings. It distinguishes instrument handling from suture handling, but scores operative flow and knowledge of the procedure one level too high.</p>
+          <p class="note">Duration alone can be informative. On LASANA, a baseline using duration and task identity scored 62.80% macro-F1, close to V2 at 64.40%. The best frozen-feature probe, LemonFM, scored 65.88%.</p>
+          <a class="jump" href="#benchmarks" data-compare="skill">Compare skill results ↑</a>
+        </div>
+        <figure>
+          <div class="strip" aria-label="Five stages of an AIxSuture recording">
+            <img loading="lazy" src="figures/suture-0.webp" width="534" height="300" alt="Suturing exercise at 30 seconds.">
+            <img loading="lazy" src="figures/suture-1.webp" width="534" height="300" alt="Suturing exercise at 91 seconds.">
+            <img loading="lazy" src="figures/suture-2.webp" width="533" height="300" alt="Suturing exercise at 152 seconds.">
+            <img loading="lazy" src="figures/suture-3.webp" width="533" height="300" alt="Suturing exercise at 213 seconds.">
+            <img loading="lazy" src="figures/suture-4.webp" width="533" height="300" alt="Suturing exercise at 274 seconds.">
+          </div>
+          <table class="compact">
+            <caption class="sr-only">Skill ratings from 1 to 4 on the AIxSuture training exercise T90M</caption>
+            <thead><tr><th>Skill</th><th>Expert</th><th>V1</th><th>V2</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Respect for tissue</th><td>2</td><td>2</td><td>2</td></tr>
+              <tr><th scope="row">Time and motion</th><td>1</td><td>1</td><td>1</td></tr>
+              <tr><th scope="row">Instrument handling</th><td>2</td><td>1</td><td>2</td></tr>
+              <tr><th scope="row">Suture and needle handling</th><td>1</td><td>1</td><td>1</td></tr>
+              <tr><th scope="row">Flow of operation</th><td>1</td><td>1</td><td class="miss">2</td></tr>
+              <tr><th scope="row">Knowledge of procedure</th><td>1</td><td>2</td><td class="miss">2</td></tr>
+              <tr><th scope="row">Quality of final product</th><td>1</td><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <figcaption>AIxSuture · T90M · Suturing <span>Levels 1–4</span></figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="citation" class="chapter" aria-labelledby="citation-title">
+      <div class="table-heading">
+        <h2 id="citation-title">Citation</h2>
+        <button id="copy" class="button" hidden>Copy BibTeX</button>
+      </div>
+      <p class="citation-text">Jinlin Wu, Julien Quarez, Haotian Zheng, et al. <em>SurgMotion-V2: Video-native multimodal sequence learning for continuous surgical video understanding.</em> Research manuscript, 2026.</p>
+      <details class="bib">
+        <summary>View BibTeX</summary>
+        <pre id="bibtex">@unpublished{wu2026surgmotionv2,
+  title  = {{SurgMotion-V2}: Video-native multimodal sequence learning for continuous surgical video understanding},
+  author = {Wu, Jinlin and
+            Quarez, Julien and
+            Zheng, Haotian and
+            Tang, Rui and
+            Pan, Wei and
+            Dai, Jing and
+            Xu, Miao and
+            Granados, Alejandro and
+            Zhu, Fei and
+            Hu, Yaxin and
+            Li, Jinpeng and
+            Wu, Huarui and
+            Shi, Tao and
+            Lin, Tao and
+            Ye, Xiaofan and
+            Shi, Lei and
+            Liao, Huai and
+            Feng, Ming and
+            Cai, Linbo and
+            Chan, Danny T. M. and
+            Poon, Wai S. and
+            Ourselin, Sebastien and
+            Meng, Gaofeng and
+            Yi, Dong and
+            Lei, Zhen and
+            Liu, Hongbin},
+  year   = {2026},
+  note   = {Research manuscript}
+}</pre>
+      </details>
+      <p class="note" id="copy-status" role="status"></p>
+      <p class="note">The <a href="https://huggingface.co/CAIR-HKISI/SurgMotion-V2-Preview">preview checkpoints</a> require access through Hugging Face. These retrospective studies do not establish clinical safety or real-time performance on a deployed system.</p>
+      <a href="figures/institutions.jpg" class="zoom partners" aria-label="Enlarge collaborating institution logos"><img loading="lazy" src="figures/institutions.jpg" width="2940" height="326" alt="CAIR, Peking Union Medical College Hospital, Guangdong 999 Brain Hospital, the First Affiliated Hospital of Sun Yat-sen University, HKU–Shenzhen Hospital, Prince of Wales Hospital and Shandong Provincial Hospital."></a>
+    </section>
+  </main>
+  <footer class="shell site-footer">
     <a href="../index.html">SurgMotion</a>
     <span>Centre for Artificial Intelligence and Robotics · HKISI, CAS</span>
+    <a href="#overview">Back to top ↑</a>
   </footer>
+  <dialog id="viewer" aria-label="Enlarged figure">
+    <div><button class="button" id="size">Zoom in</button><button class="button" id="close">Close</button></div>
+    <div class="canvas"><img alt=""></div>
+  </dialog>
 </body>
 </html>
