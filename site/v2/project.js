@@ -93,18 +93,18 @@ const tasks = {
   streaming: {
     title: 'Streaming QA · MSQA',
     columns: ['Correct (%)', 'Timely (%)', 'Silent (%)', 'Score'],
-    note: 'Table 9. We evaluated 726 query steps across 66 held-out cases. The score combines correctness, timely responses and appropriate silence on a 100-point scale. This is the study split of MedStreamBench.'
+    note: 'Table 7. We evaluated 726 query steps across 66 held-out cases. The score combines correctness, timely responses and appropriate silence on a 100-point scale. This is the study split of MedStreamBench.'
   },
   vqa: {
-    title: 'Offline video QA · ORena FOCUS',
+    title: 'Offline video QA · HeiCo-FOCUS',
     columns: ['Frame', 'Segment', 'Procedure', 'Overall'],
-    note: 'Table 8. Accuracy (%) on 15,633 public test questions. V2 scored 51.06% on HeiCo and 53.67% on LapChole. Its strongest category was event recognition (71.01%). Temporal questions (27.54%) and aggregation (27.82%) were harder.'
+    note: 'Table 9. Accuracy (%) on 10,000 public test questions. V2 scored 51.06% on HeiCo and 53.67% on LapChole. Its strongest category was event recognition (71.01%). Temporal questions (27.54%) and aggregation (27.82%) were harder.'
   },
   skill: {
     title: 'Surgical skill assessment',
     datasets: ['AIxSuture', 'LASANA', 'JIGSAWS'], columns: ['Macro-F1 (%)', 'Spearman ρ'],
     groups: { 0: zero, 12: 'Non-visual control', 13: probe, 21: adapted },
-    note: 'Table 7. We compare ratings across rubric dimensions on 62 AIxSuture, 90 LASANA and 23 JIGSAWS validation recordings. Spearman ρ measures rank correlation with expert ratings.'
+    note: 'Table 8. We compare ratings across rubric dimensions on 62 AIxSuture, 90 LASANA and 23 JIGSAWS validation recordings. Spearman ρ measures rank correlation with expert ratings.'
   },
   clinical: {
     title: 'Hospital cohorts · Phase recognition',
@@ -118,6 +118,15 @@ const picker = get('task-picker');
 const dataset = get('dataset');
 const table = get('scores');
 let task = 'all';
+// Painted bars start at the bottom of each metric's own scale.
+function barShare(column, value) {
+  const number = parseFloat(value);
+  // This vote favors V2 over the row's model, so a longer bar would mislead.
+  if (column === 'V2 vote (%)' || Number.isNaN(number)) return null;
+  const [low, high] = ['Composite', 'Judge'].includes(column) ? [1, 5]
+    : column === 'Spearman ρ' ? [0, 1] : [0, 100];
+  return Math.min(1, Math.max(0, (number - low) / (high - low))).toFixed(4);
+}
 function renderScores() {
   const { columns, datasets, groups, title } = tasks[task];
   const offset = datasets ? dataset.selectedIndex * columns.length + 1 : 1;
@@ -128,6 +137,8 @@ function renderScores() {
     const cell = document.createElement('th');
     cell.scope = 'col';
     cell.textContent = name;
+    // Equal metric columns keep bar lengths comparable across the table.
+    if (header.cells.length) cell.style.width = 72 / columns.length + '%';
     header.append(cell);
   }
   let body;
@@ -148,7 +159,14 @@ function renderScores() {
     name.scope = 'row';
     name.textContent = row[0];
     tr.append(name);
-    for (const value of row.slice(offset, offset + columns.length)) tr.insertCell().textContent = value;
+    row.slice(offset, offset + columns.length).forEach((value, column) => {
+      const cell = tr.insertCell();
+      cell.textContent = value;
+      const share = barShare(columns[column], value);
+      if (share === null) return;
+      cell.className = 'bar';
+      cell.style.setProperty('--share', share);
+    });
   });
   // V2 appears once per evaluation regime in the hospital tables.
   for (const row of table.querySelectorAll('tr.ours')) {

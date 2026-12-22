@@ -117,7 +117,10 @@ function showClip(play) {
   const language = category === 'vqa' ? galleryLanguage : 'en';
   loadClip(gallery, item.id, item.title, language, play);
   galleryCaption.lang = language;
-  galleryCaption.textContent = language === 'zh' ? item.detailZh : item.detail;
+  const lead = document.createElement('b');
+  lead.textContent = item.title;
+  if (language === 'zh') galleryCaption.textContent = item.detailZh;
+  else galleryCaption.replaceChildren(lead, ' | ' + item.detail);
 }
 function showPlaylist() {
   playlist.querySelector('.languages').hidden = category !== 'vqa';
