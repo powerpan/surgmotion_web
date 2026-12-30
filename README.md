@@ -2,6 +2,8 @@
 
 The [SurgMotion V1 project](https://surgmotion.cares-copilot.com/v1.html) and the SurgMotion V2 research page share a two-version homepage. The V2 abstract leads into three key innovations and experimental results across seven tasks, followed by video demonstrations, case studies, model architecture and citation.
 
+[SurgMotion V2 technical report (PDF)](https://arxiv.org/pdf/2612.44131) · [arXiv:2612.44131](https://arxiv.org/abs/2612.44131)
+
 ## Run locally
 
 The site uses HTML, CSS and JavaScript without a build step. Serve the `site/` directory as the document root.
@@ -27,7 +29,7 @@ Open the [homepage](http://127.0.0.1:8427/) or the [V2 project](http://127.0.0.1
 
 ## Results and media
 
-The results follow Tables 2–12 of *SurgMotion-V2: A Video-Native Paradigm for Hour-Scale Multimodal Surgical Video Understanding* (Wu et al., December 2026 manuscript). Each task uses a separately adapted checkpoint. The BibTeX entry describes the supplied manuscript. Replace it with the publication record when available.
+The results follow Tables 2–12 of *SurgMotion-V2: A Video-Native Paradigm for Hour-Scale Multimodal Surgical Video Understanding* (Wu et al., December 2026 manuscript). Each task uses a separately adapted checkpoint. The citation and author list follow the arXiv technical report.
 
 | Section | Source and interpretation |
 | --- | --- |

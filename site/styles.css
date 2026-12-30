@@ -88,7 +88,8 @@ h1::after, .chapter h2::after {
   font: 500 .875rem var(--label);
   text-decoration: none;
 }
-.nav a:hover { color: var(--accent); }
+.nav .report-link { color: var(--accent); font-weight: 600; }
+.nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 .pigment-text {
   background: url("v2/figures/pigment.webp") no-repeat center / 118% 150%;
@@ -247,6 +248,12 @@ h1::after, .chapter h2::after {
   .site-footer { flex-wrap: wrap; column-gap: 18px; }
 }
 
+@media (max-width: 400px) {
+  .home-page .header-inner { column-gap: 10px; }
+  .home-page .wordmark { font-size: clamp(20px, 6.25vw, 25px); }
+  .nav { column-gap: 12px; }
+}
+
 @media (max-width: 360px) {
   .home-page { --gutter: 12px; }
   .home-page .header-inner { min-height: 44px; }
@@ -256,6 +263,7 @@ h1::after, .chapter h2::after {
   .keywords { gap: 2px 8px; }
   .keywords li { font-size: .72rem; }
   .version-grid { grid-template-rows: 1fr 1.08fr; }
+  .version-art { min-height: 72px; }
   .version-art img { padding: 5px; }
 }
 

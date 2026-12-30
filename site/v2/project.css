@@ -83,8 +83,10 @@ summary { width: fit-content; text-decoration: underline; }
   border: 0;
   background: none;
 }
-.byline .author-link { color: var(--accent); }
-.author-link:hover, .jump:hover, .note a:hover { text-decoration-thickness: 2px; }
+.report-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1em; }
+.report-links a { font-weight: 700; }
+.report-links :is(.author-link, a), .citation-text a { color: var(--accent); }
+.report-links :is(.author-link, a):hover, .citation-text a:hover, .jump:hover, .note a:hover { text-decoration-thickness: 2px; }
 #authors {
   width: min(94vw, 980px);
   max-height: 88dvh;
